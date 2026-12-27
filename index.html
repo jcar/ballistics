@@ -8,116 +8,104 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="theme-color" content="#a3160f">
+<meta name="theme-color" content="#17100b">
 <style>
-@font-face { font-family:Rye; src:url(fonts/rye.woff2) format("woff2"); font-display:swap; }
 @font-face { font-family:"League Gothic"; src:url(fonts/league-gothic.woff2) format("woff2"); font-display:swap; }
 @font-face { font-family:"Zilla Slab"; src:url(fonts/zilla-slab-500.woff2) format("woff2"); font-weight:400 500; font-display:swap; }
 @font-face { font-family:"Zilla Slab"; src:url(fonts/zilla-slab-700.woff2) format("woff2"); font-weight:600 800; font-display:swap; }
 :root {
-  --paper:#ead9b5; --ink:#1b120c; --soft:#5b4632; --line:#b39a6e; --fill:#dcc79c;
-  --red:#a3160f; --on-red:#f8ebcd; --accent:#a3160f;
-  --sky:#b01c12; --sun:#f1dfb6; --mesa:#7d110b; --far:#520b07; --ridge:#160d08;
+  --paper:#f4ecda; --ink:#17100b; --soft:#57483a; --line:#c4b494; --fill:#e6dabd;
+  --red:#9c150e; --on-red:#fff6e2; --accent:#9c150e; --nav:60px;
   --poster:"League Gothic","Arial Narrow",Impact,sans-serif;
   color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper:#160e09; --ink:#ecdcb9; --soft:#b7a27e; --line:#4d3a29; --fill:#281b12; --red:#a81b13; --accent:#ef6a50;
-    --sky:#6d100b; --sun:#d8c496; --mesa:#4b0b07; --far:#300704; --ridge:#0c0704; }
+  :root { --paper:#15100c; --ink:#efe4cb; --soft:#b9a98c; --line:#4a3d30; --fill:#292019; --red:#a81b13; --accent:#f2765c; }
 }
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
-body { margin:0; background:var(--paper) url(grain.png); color:var(--ink); font:500 18px/1.4 "Zilla Slab",Rockwell,Georgia,serif;
-  font-variant-numeric:lining-nums tabular-nums; font-variant-ligatures:none; }
-main { max-width:520px; margin:0 auto; padding:0 16px calc(92px + env(safe-area-inset-bottom)); }
-#zero, #card, #setup { padding-top:calc(18px + env(safe-area-inset-top)); }
-h1 { font:400 30px/1.15 Rye,Rockwell,serif; margin:0 0 16px; padding-bottom:10px; border-bottom:6px double var(--ink); text-wrap:balance; }
-h2 { font:400 29px/1.1 var(--poster); text-transform:uppercase; letter-spacing:.03em; color:var(--accent); margin:32px 0 6px; }
+body { margin:0; background:var(--paper); color:var(--ink); font:500 18px/1.4 "Zilla Slab",Rockwell,Georgia,serif;
+  font-variant-numeric:lining-nums tabular-nums; }
+main { max-width:520px; margin:0 auto; padding:0 14px calc(var(--nav) + 24px + env(safe-area-inset-bottom)); }
+#zero, #card, #setup { padding-top:calc(16px + env(safe-area-inset-top)); }
+h1 { font:400 40px/1 var(--poster); text-transform:uppercase; letter-spacing:.02em; margin:0 0 14px; }
+h2 { font:400 28px/1.1 var(--poster); text-transform:uppercase; letter-spacing:.03em; margin:28px 0 8px; }
 p { margin:0 0 12px; } .soft { color:var(--soft); }
 button, input, select { font:inherit; color:inherit; font-variant-numeric:inherit; }
-button { cursor:pointer; touch-action:manipulation; }
-:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+button, summary { cursor:pointer; touch-action:manipulation; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
 
-nav { position:fixed; inset:auto 0 0; display:flex; justify-content:center; background:#160d08; padding-bottom:env(safe-area-inset-bottom); z-index:2; }
-nav button { flex:1; max-width:130px; min-height:60px; border:0; background:none; color:#d3bf96; font:400 25px/1 var(--poster); text-transform:uppercase; letter-spacing:.05em; }
-nav button[aria-current=page] { background:#a3160f; color:#f8ebcd; }
-nav button:focus-visible { outline-color:#f8ebcd; outline-offset:-5px; }
+nav { position:fixed; inset:auto 0 0; display:flex; justify-content:center; background:#17100b; padding-bottom:env(safe-area-inset-bottom); z-index:2; }
+nav button { flex:1; max-width:130px; height:var(--nav); border:0; background:none; color:#d8c9a8; font:400 25px/1 var(--poster); text-transform:uppercase; letter-spacing:.05em; }
+nav button[aria-current=page] { background:#9c150e; color:#fff6e2; }
+nav button:focus-visible { outline-color:#fff6e2; outline-offset:-5px; }
+.btn { min-height:54px; padding:2px 22px 0; border:0; background:var(--red); color:var(--on-red); font:400 26px/1 var(--poster); text-transform:uppercase; letter-spacing:.04em; }
 
-.notice { display:flex; gap:12px; align-items:center; justify-content:space-between; padding:0 0 12px; font-size:16px; line-height:1.3; }
-.btn { min-height:50px; padding:2px 20px 0; border:0; background:var(--red); color:var(--on-red); font:400 25px/1 var(--poster); text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
-
-/* The scene: range sits in the sun, the buck stands at that range */
-.scene { position:relative; height:calc(262px + env(safe-area-inset-top)); margin:0 -16px; background:var(--sky); overflow:hidden; }
-.scene > svg { position:absolute; left:0; bottom:0; width:100%; max-width:none; height:262px; }
-.scene #buck { transform-origin:300px 220px; transition:transform .25s ease-out; }
-.brand { position:absolute; left:0; right:0; top:calc(7px + env(safe-area-inset-top)); text-align:center; font:400 25px/1 Rye,Rockwell,serif; color:var(--on-red); margin:0; }
-.scene .step { position:absolute; bottom:150px; width:64px; height:56px; border:2px solid var(--on-red); background:none; color:var(--on-red); font:400 30px/1 var(--poster); padding:2px 0 0; }
-.scene .step:first-of-type { left:16px; } .scene .step:last-of-type { right:16px; }
-.scene .step:active { background:var(--on-red); color:#a3160f; } .scene .step:focus-visible { outline-color:var(--on-red); }
-.scene label { position:absolute; left:50%; bottom:66px; width:140px; margin-left:-70px; text-align:center; color:#1b120c; }
-.scene input { width:100%; height:86px; border:0; background:none; text-align:center; font:400 100px/86px var(--poster); padding:0; appearance:textfield; -moz-appearance:textfield; }
-.scene input:focus-visible { outline-color:#1b120c; outline-offset:-2px; }
-.scene input::-webkit-inner-spin-button { display:none; -webkit-appearance:none; }
-.scene label span { display:block; font:400 23px/1 var(--poster); text-transform:uppercase; letter-spacing:.08em; }
-.ground { background:var(--ridge); margin:0 -16px 16px; padding:0 16px 8px; }
-input[type=range] { -webkit-appearance:none; appearance:none; display:block; width:100%; height:44px; margin:0; background:none; }
-input[type=range]::-webkit-slider-runnable-track { height:4px; background:#8d7750; }
-input[type=range]::-moz-range-track { height:4px; background:#8d7750; }
-input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:36px; margin-top:-16px; background:#f1dfb6; border:0; border-radius:2px; }
-input[type=range]::-moz-range-thumb { width:22px; height:36px; background:#f1dfb6; border:0; border-radius:2px; }
-input[type=range]:focus-visible { outline-color:#f1dfb6; outline-offset:-2px; }
-
-/* Rough-cut poster block */
-.answer { background:var(--red); color:var(--on-red); padding:20px 20px 19px; margin:0 -5px 18px;
-  clip-path:polygon(0 5px,7% 2px,15% 5px,27% 1px,39% 4px,52% 0,63% 4px,76% 1px,88% 5px,95% 2px,100% 6px,calc(100% - 3px) 28%,100% 47%,calc(100% - 4px) 71%,calc(100% - 1px) calc(100% - 5px),91% calc(100% - 1px),79% calc(100% - 5px),66% 100%,54% calc(100% - 4px),41% calc(100% - 1px),29% calc(100% - 5px),17% calc(100% - 1px),6% calc(100% - 4px),2px 100%,4px 74%,0 52%,3px 27%); }
+/* Field screen: everything needed for a shot, on one screen */
+.now { display:flex; flex-direction:column; gap:10px; min-height:calc(100dvh - var(--nav) - 44px - env(safe-area-inset-bottom)); }
+.using { margin:0 -14px; padding:calc(9px + env(safe-area-inset-top)) 14px 8px; border:0; background:#17100b; color:#d8c9a8; font-size:16px; line-height:1.3; text-align:center; }
+.using.check { background:var(--red); color:var(--on-red); font-weight:700; }
+.using:focus-visible { outline-color:#fff6e2; outline-offset:-4px; }
+.dist { display:flex; align-items:center; gap:8px; }
+.dist button { width:76px; height:76px; flex:none; border:2px solid var(--ink); background:none; font:400 34px/1 var(--poster); padding-top:2px; }
+.dist button:active, .grid button:active { background:var(--fill); }
+.dist label { flex:1; text-align:center; line-height:1.1; color:var(--soft); font-size:16px; }
+.dist input { display:block; width:100%; height:78px; border:0; background:none; color:var(--ink); text-align:center; font:400 92px/78px var(--poster); padding:0; appearance:textfield; -moz-appearance:textfield; }
+.dist input::-webkit-inner-spin-button { display:none; -webkit-appearance:none; }
+.answer { background:var(--red); color:var(--on-red); padding:16px 16px 14px; text-align:center; }
+.now .answer { min-height:168px; display:flex; flex-direction:column; justify-content:center; }
 .answer.quiet { background:var(--ink); color:var(--paper); }
-.answer strong { display:block; font:400 62px/.95 var(--poster); text-transform:uppercase; letter-spacing:.01em; }
-.answer div { margin-top:7px; line-height:1.35; }
-.answer.stamp { animation:stamp .22s ease-out; }
-@keyframes stamp { from { transform:scale(1.07) rotate(-1deg); opacity:.4; } }
-@media (prefers-reduced-motion: reduce) { .answer.stamp { animation:none; } .scene #buck { transition:none; } }
+.answer strong { display:block; font:400 74px/.95 var(--poster); text-transform:uppercase; letter-spacing:.01em; }
+.answer div { margin-top:6px; font-size:19px; line-height:1.3; }
+.windrow { display:flex; align-items:center; gap:10px; } .windrow > span { font:400 24px/1 var(--poster); text-transform:uppercase; letter-spacing:.03em; white-space:nowrap; }
+.windrow .seg { flex:1; }
+.grid { flex:1; display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:minmax(58px,1fr); gap:8px; max-height:330px; }
+.grid button { border:2px solid var(--line); background:none; padding:2px; line-height:1.05; font-weight:700; font-size:18px; }
+.grid b { display:block; font:400 35px/1 var(--poster); } .grid .dial { color:var(--accent); }
+.grid button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:var(--paper); } .grid button[aria-pressed=true] .dial { color:inherit; }
+@media (max-height:700px) {
+  .now .answer { min-height:150px; padding:10px; } .now .answer strong { font-size:66px; } .grid { grid-auto-rows:minmax(50px,1fr); } .grid b { font-size:31px; }
+}
+@media (max-height:620px) {
+  .now { gap:7px; } .using { padding-top:5px; padding-bottom:4px; } .dist button { height:58px; } .dist input { height:54px; font-size:66px; line-height:54px; }
+  .now .answer { min-height:122px; padding:6px 10px; } .now .answer strong { font-size:58px; } .now .answer div { margin-top:3px; font-size:17px; }
+  .now .seg button { min-height:44px; } .grid { grid-auto-rows:minmax(46px,1fr); gap:6px; } .grid button { font-size:16px; } .grid b { font-size:27px; }
+}
+
+summary { min-height:44px; padding:10px 0; font-weight:700; }
+.fold { border-bottom:1px solid var(--line); } .fold summary { min-height:56px; padding:15px 0; } .fold .field:last-child { border-bottom:0; }
+.facts { margin:0; } .facts div { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-top:1px solid var(--line); } .facts dd { margin:0; font-weight:700; text-align:right; }
 
 .seg { display:flex; border:2px solid var(--ink); }
-.seg button { flex:1; min-height:48px; border:0; border-left:1px solid var(--line); background:none; font-weight:700; padding:0 4px; }
+.seg button { flex:1; min-height:50px; border:0; border-left:1px solid var(--line); background:none; font-weight:700; padding:0 4px; }
 .seg button:first-child { border-left:0; }
 .seg button[aria-pressed=true] { background:var(--ink); color:var(--paper); }
-.seg button:focus-visible { outline-color:var(--accent); outline-offset:-4px; }
-.wind { display:grid; gap:8px; } .wind > span { font:400 25px/1 var(--poster); text-transform:uppercase; letter-spacing:.04em; }
-figure { margin:18px 0 0; } figcaption { font-size:16px; line-height:1.35; color:var(--soft); margin-top:8px; text-align:center; }
-#target { display:block; width:100%; max-width:290px; margin:0 auto; }
-.facts { display:flex; margin:18px 0 0; border-top:6px double var(--ink); }
-.facts div { flex:1; padding:10px 0; } .facts dt { font-size:15px; color:var(--soft); } .facts dd { margin:0; font:400 28px/1.1 var(--poster); letter-spacing:.02em; }
+.seg button:focus-visible { outline-offset:-4px; }
+.goal { font-size:21px; line-height:1.3; margin:12px 0 0; }
 
 .field { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:9px 0; border-bottom:1px solid var(--line); }
-.field > label, .field > span { flex:1; } .field small { display:block; color:var(--soft); font-size:15px; line-height:1.3; }
-.field input[type=number], .field input[type=text], .field select, .box input { min-height:48px; border:1px solid var(--soft); border-radius:0; background:var(--fill); padding:0 10px; font-weight:700; }
+.field > label { flex:1; } .field small { display:block; color:var(--soft); font-size:15px; line-height:1.3; }
+.field input[type=number], .field input[type=text], .field select, .box input { min-height:50px; border:1px solid var(--soft); border-radius:0; background:var(--fill); padding:0 10px; font-weight:700; }
 .field input[type=number], .field input[type=text], .field select { width:112px; text-align:right; }
 .field select, .field input[type=text] { width:212px; text-align:left; }
-.field .seg { width:136px; }
-.field input[type=checkbox] { width:28px; height:28px; accent-color:var(--red); }
-
+.field .seg { width:140px; }
+.field input[type=checkbox] { width:30px; height:30px; accent-color:var(--red); }
 .box { width:100%; border-collapse:collapse; margin:10px 0 12px; }
 .box th { font-size:15px; font-weight:500; color:var(--soft); text-align:left; padding:4px 6px 4px 0; }
 .box td { padding:4px 6px 4px 0; white-space:nowrap; } .box td:first-child { font-weight:700; }
 .box input { width:76px; padding:0 8px; text-align:right; appearance:textfield; -moz-appearance:textfield; }
 .box input::-webkit-inner-spin-button { display:none; -webkit-appearance:none; }
 .box small { color:var(--soft); font-size:15px; }
-
-@media (max-width:350px) { .box input { width:66px; } .box td, .box th { padding-right:4px; font-size:16px; } .field { gap:8px; } }
-
-ol.steps { list-style:none; counter-reset:s; padding:0; margin:0 0 8px; }
-ol.steps li { counter-increment:s; position:relative; padding:2px 0 0 40px; margin-bottom:14px; }
-ol.steps li::before { content:counter(s); position:absolute; left:0; top:0; font:400 42px/.85 var(--poster); color:var(--accent); }
+@media (max-width:350px) { .now .answer div { font-size:15px !important; } .box input { width:66px; } .box td, .box th { padding-right:4px; font-size:16px; } .field { gap:8px; } .dist button { width:62px; } .windrow { gap:6px; } }
 
 /* Printable cards: real inches on screen and on paper */
 #sheet { display:flex; flex-wrap:wrap; gap:.25in; justify-content:center; margin:20px 0; }
-.card { position:relative; background:#fff; color:#000; border:1px dashed #777; padding:.13in .14in; line-height:1.2; }
-.card::before { content:""; position:absolute; inset:.05in; border:3px double #000; pointer-events:none; }
-.card.pocket { width:3in; height:5in; font-size:11.5pt; } .card.stock { width:2.25in; height:3.5in; padding:.11in .12in; font-size:10pt; }
+.card { background:#fff; color:#000; border:1px dashed #777; padding:.12in; line-height:1.2; }
+.card.pocket { width:3in; height:5in; font-size:12pt; } .card.stock { width:2.25in; height:3.5in; padding:.09in; font-size:10.5pt; }
 .card header { display:flex; justify-content:space-between; align-items:baseline; font:400 1.5em/1.05 var(--poster); letter-spacing:.03em; border-bottom:2px solid #000; padding-bottom:2px; margin-bottom:2px; gap:6px; }
 .card header span:last-child { text-transform:uppercase; white-space:nowrap; }
 .card p { margin:0 0 2px; font-size:7.5pt; line-height:1.25; }
-.card .rule { font-weight:700; font-size:9pt; } .card.stock .rule { font-size:7.8pt; }
+.card .rule { font-weight:700; font-size:9.5pt; } .card.stock .rule { font-size:8.2pt; }
 .card table { width:100%; border-collapse:collapse; }
 .card th { font-size:7.2pt; line-height:1.1; font-weight:700; text-align:right; border-bottom:1px solid #000; padding:1px 2px; vertical-align:bottom; }
 .card td { text-align:right; padding:0 2px; border-bottom:1px solid #aaa; height:var(--row); line-height:1; font-weight:500; }
@@ -137,102 +125,73 @@ ol.steps li::before { content:counter(s); position:absolute; left:0; top:0; font
 <body>
 <main>
   <section id="shoot">
-    <div class="scene">
-      <svg viewBox="0 0 390 262" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <circle cx="195" cy="136" r="98" fill="var(--sun)"/>
-        <path fill="var(--mesa)" d="M-400 262V190L-60 186L-46 150L-12 147L4 152L22 150L32 180L52 186L62 199H300L310 160L322 156L338 158L358 154L372 188L420 184L800 192V262Z"/>
-        <path fill="var(--far)" d="M-400 262V214C-200 204 -40 200 30 206C90 212 130 220 190 214C250 208 330 204 400 206C520 208 700 212 800 210V262Z"/>
-        <path fill="var(--ridge)" d="M-400 262V232L-20 226C30 222 70 232 120 232C180 232 220 222 270 220H345C380 222 420 228 800 232V262Z"/>
-        <path fill="var(--ridge)" d="M44 236V166L34 188H39L28 206H35L20 228H68L53 206H60L49 188H54L44 164ZM82 238V192L75 206H79L71 219H76L66 234H98L88 219H93L85 206H89L82 190ZM12 236V188L5 203H9L1 217H6L-5 234H29L18 217H23L15 203H19L12 186Z"/>
-        <g id="buck" color="var(--ridge)"><g transform="translate(252 121)"><g fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
-<path stroke="none" d="M35 49C42 45 50 47 58 47C66 47 72 43 79 45C85 47 87 53 86 59C85 64 82 67 78 68C70 65 58 66 48 69C39 71 33 60 35 49Z"/>
-<path stroke="none" d="M35 64C31 54 29 42 25 34L34 26C37 35 43 43 53 47Z"/>
-<path stroke="none" d="M34 25C31 21 27 22 23 26C19 30 13 33 11 36C10 39 13 41 17 40C22 39 28 38 32 35Z"/>
-<path stroke="none" d="M32 27C35 22 40 19 45 19C44 24 39 29 34 30Z"/>
-<path stroke="none" d="M83 46C89 47 92 53 90 60C88 59 85 57 83 54Z"/>
-<path stroke="none" d="M35 60L38 78L36 97L35 100H40L41 97L43 79L47 64Z"/><path stroke="none" d="M43 64L48 80L48 97L47 100H52L52 97L53 80L53 62Z"/>
-<path stroke="none" d="M66 60L68 74L66 82L66 97L65 100H70L71 83L75 75L78 62Z"/><path stroke="none" d="M72 60L76 74L81 82L78 97L77 100H82L83 97L86 81L83 72L87 57Z"/>
-<g fill="none" stroke-width="2"><path d="M31 24C37 20 41 12 34 6C31 3 26 2 21 3"/><path d="M38 14L43 3M34 6L36 -4M27 2.500L27 -5M33 22L27 14"/></g>
-<g fill="none" stroke-width="1.500"><path d="M29 24C31 17 28 10 20 8C17 7 14 8 11 9"/><path d="M27 12L25 3M19 8L17 1"/></g>
-</g></g></g>
-      </svg>
-      <p class="brand">Dead On</p>
-      <button class="step" data-step="-10" aria-label="10 yards closer">−10</button>
-      <label><input id="yards" type="number" inputmode="numeric" min="25" max="1000" aria-label="Distance in yards"><span>yards</span></label>
-      <button class="step" data-step="10" aria-label="10 yards farther">+10</button>
-    </div>
-    <div class="ground"><input id="slide" type="range" min="25" max="600" step="5" aria-label="Distance slider"></div>
-    <div class="notice" id="unchecked" hidden>
-      <span>Check your ammo and scope in Setup before you trust these numbers.</span>
-      <button class="btn" data-go="setup">Set up</button>
-    </div>
-    <div class="answer" id="answer" aria-live="polite"></div>
-    <div class="wind">
-      <span>Crosswind, mph</span>
-      <div class="seg" id="mph" role="group" aria-label="Crosswind speed"></div>
-      <div class="seg" id="from" role="group" aria-label="Wind direction">
-        <button data-from="L">Wind from left</button><button data-from="R">Wind from right</button>
+    <div class="now">
+      <button class="using" id="using" data-go="setup"></button>
+      <div class="dist">
+        <button data-step="-10" aria-label="10 yards closer">−10</button>
+        <label><input id="yards" type="number" inputmode="numeric" min="25" max="1000" aria-label="Distance in yards">yards, tap to type</label>
+        <button data-step="10" aria-label="10 yards farther">+10</button>
       </div>
+      <div class="answer" id="answer" aria-live="polite"></div>
+      <div class="windrow"><span>Wind mph</span><div class="seg" id="mph" role="group" aria-label="Crosswind, miles per hour"></div></div>
+      <div class="grid" id="grid" role="group" aria-label="Pick a distance"></div>
     </div>
-    <p id="windsay" style="margin-top:10px" aria-live="polite"></p>
-    <figure>
-      <svg id="target" viewBox="0 0 200 200" role="img"></svg>
-      <figcaption id="targetcap"></figcaption>
-    </figure>
-    <dl class="facts" id="facts"></dl>
+    <details><summary>More about this shot</summary><dl class="facts" id="facts"></dl></details>
   </section>
 
   <section id="zero" hidden>
-    <h1>Sight in the rifle</h1>
-    <ol class="steps" id="plan"></ol>
-    <h2>Fix my group</h2>
-    <p class="soft">Shoot three, find the middle of the group, and measure from where you aimed.</p>
-    <div class="field"><label for="zd">Target distance <small>yards</small></label><input id="zd" type="number" inputmode="numeric" min="10" max="600"></div>
-    <div class="field"><label for="zv">Up or down <small>inches from aim point</small></label>
-      <div class="seg" id="zvs" role="group" aria-label="High or low"><button data-v="1">High</button><button data-v="-1">Low</button></div>
-      <input id="zv" type="number" inputmode="decimal" min="0" step="0.1" style="width:76px"></div>
-    <div class="field"><label for="zh">Left or right <small>inches from aim point</small></label>
-      <div class="seg" id="zhs" role="group" aria-label="Left or right"><button data-v="-1">Left</button><button data-v="1">Right</button></div>
-      <input id="zh" type="number" inputmode="decimal" min="0" step="0.1" style="width:76px"></div>
-    <div class="answer" id="fix" style="margin-top:16px" aria-live="polite"></div>
+    <h1>Zero the rifle</h1>
+    <p id="plan"></p>
+    <h2>1. Target distance</h2>
+    <div class="seg" id="zds" role="group" aria-label="Target distance in yards"></div>
+    <p class="goal" id="goal"></p>
+    <h2>2. Where did it hit?</h2>
+    <p class="soft">Middle of a three-shot group, in inches from where you aimed.</p>
+    <div class="field"><div class="seg" id="zvs" role="group" aria-label="High or low"><button data-v="1">High</button><button data-v="-1">Low</button></div>
+      <input id="zv" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0" aria-label="Inches high or low"></div>
+    <div class="field"><div class="seg" id="zhs" role="group" aria-label="Left or right"><button data-v="-1">Left</button><button data-v="1">Right</button></div>
+      <input id="zh" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0" aria-label="Inches left or right"></div>
+    <h2>3. Turn the scope</h2>
+    <div class="answer" id="fix" aria-live="polite"></div>
+    <p id="after" style="margin-top:14px"></p>
   </section>
 
   <section id="card" hidden>
-    <h1>Card for your pocket</h1>
-    <p>Prints a 3×5 pocket card and a small one to tape on the stock. Print at 100% scale, cut on the dashes, and cover with clear packing tape.</p>
+    <h1>Print a card</h1>
+    <p>One for your pocket, one to tape on the stock. Print at 100% scale and cover with clear tape.</p>
     <div class="field"><label for="cardMax">Farthest distance</label>
-      <select id="cardMax" data-k="cardMax" data-num><option value="400">400 yards</option><option value="500">500 yards</option><option value="600">600 yards</option><option value="800">800 yards</option></select></div>
-    <div class="field"><label for="confirmed">I shot these distances and they match <small>Until then the card is marked “not confirmed”</small></label><input id="confirmed" data-k="confirmed" type="checkbox"></div>
+      <select id="cardMax" data-k="cardMax" data-num style="width:140px"><option value="400">400 yards</option><option value="500">500 yards</option><option value="600">600 yards</option><option value="800">800 yards</option></select></div>
+    <div class="field"><label for="confirmed">I shot these and they match <small>Until then the card says “not yet confirmed”</small></label><input id="confirmed" data-k="confirmed" type="checkbox"></div>
     <p style="margin-top:16px"><button class="btn" id="print">Print cards</button></p>
     <div id="sheet"></div>
   </section>
 
   <section id="setup" hidden>
-    <h1>Your rifle and load</h1>
-    <h2>Ammo</h2>
-    <div class="field"><label for="ammo">Load</label><select id="ammo"></select></div>
-    <div class="field"><label for="name">Name on card</label><input id="name" data-k="name" type="text" maxlength="26"></div>
-    <div class="field"><label for="velocity">Muzzle velocity <small>fps. Use a chronograph reading if you have one; the box number comes from a 24″ barrel.</small></label><input id="velocity" data-k="velocity" data-num type="number" inputmode="numeric" min="1000" max="4500"></div>
-    <div class="field"><label for="weight">Bullet weight <small>grains</small></label><input id="weight" data-k="weight" data-num type="number" inputmode="numeric" min="20" max="800"></div>
-    <div class="field"><label for="bc">Ballistic coefficient <small>Pick G7 or G1 to match the number you typed</small></label>
-      <div class="seg" id="model" role="group" aria-label="BC type" style="width:104px"><button data-m="G7">G7</button><button data-m="G1">G1</button></div>
-      <input id="bc" data-k="bc" data-num type="number" inputmode="decimal" min="0.05" max="1.5" step="0.001" style="width:84px"></div>
-    <h2>Numbers off the box</h2>
-    <p class="soft">Type in what your ammo box lists. Fill in the speeds, the drops, or both, and leave the rest blank. Uses the muzzle velocity above.</p>
-    <div class="field"><label for="boxZero">Box was zeroed at <small>yards, usually 200</small></label><input id="boxZero" type="number" inputmode="numeric" min="25" max="500"></div>
-    <table class="box"><thead><tr><th>Yards</th><th>Speed, fps</th><th>Drop, inches</th><th>App says</th></tr></thead><tbody id="boxRows"></tbody></table>
-    <p id="boxmsg" role="status"></p>
-    <p><button class="btn" id="boxUse">Use these numbers</button></p>
-    <h2>Scope</h2>
-    <div class="field"><label for="click">One click equals <small>Printed on the turret cap</small></label><select id="click" data-k="click"></select></div>
-    <div class="field"><label for="zeroAt">Zero distance <small>yards</small></label><input id="zeroAt" data-k="zero" data-num type="number" inputmode="numeric" min="25" max="600"></div>
-    <div class="field"><label for="sightHeight">Scope height <small>Inches, center of bore to center of scope</small></label><input id="sightHeight" data-k="sightHeight" data-num type="number" inputmode="decimal" min="0" max="5" step="0.05"></div>
-    <h2>Hunt</h2>
-    <div class="field"><label for="zone">Kill zone height <small>Inches. 6 is on the cautious side for deer.</small></label><input id="zone" data-k="zone" data-num type="number" inputmode="decimal" min="1" max="20" step="0.5"></div>
-    <div class="field"><label for="altitude">Elevation <small>feet above sea level</small></label><input id="altitude" data-k="altitude" data-num type="number" inputmode="numeric" min="-500" max="15000"></div>
-    <div class="field"><label for="temp">Temperature <small>°F</small></label><input id="temp" data-k="temp" data-num type="number" min="-40" max="120"></div>
-    <p id="setupmsg" role="status" style="margin-top:14px"></p>
-    <p><button class="btn" id="done">This is my setup</button></p>
+    <h1>Setup</h1>
+    <div class="field"><label for="ammo">Ammo</label><select id="ammo"></select></div>
+    <div class="field"><label for="click">One scope click <small>Printed on the turret</small></label><select id="click" data-k="click" style="width:140px"></select></div>
+    <div class="field"><label for="zeroAt">Zeroed at <small>yards</small></label><input id="zeroAt" data-k="zero" data-num type="number" inputmode="numeric" min="25" max="600"></div>
+    <div class="field"><label for="velocity">Muzzle velocity <small>fps, off the box or a chronograph</small></label><input id="velocity" data-k="velocity" data-num type="number" inputmode="numeric" min="1000" max="4500"></div>
+    <details class="fold" id="own"><summary>Enter my own ammo numbers</summary>
+      <p class="soft">Copy the table off your ammo box: speeds, drops, or both. Leave the rest blank. Uses the muzzle velocity above.</p>
+      <div class="field"><label for="boxZero">Box was zeroed at <small>yards, usually 200</small></label><input id="boxZero" type="number" inputmode="numeric" min="25" max="500"></div>
+      <table class="box"><thead><tr><th>Yards</th><th>Speed, fps</th><th>Drop, inches</th><th>App says</th></tr></thead><tbody id="boxRows"></tbody></table>
+      <p id="boxmsg" role="status"></p>
+      <p><button class="btn" id="boxUse">Use these numbers</button></p>
+      <div class="field"><label for="name">Name on card</label><input id="name" data-k="name" type="text" maxlength="18"></div>
+      <div class="field"><label for="weight">Bullet weight <small>grains</small></label><input id="weight" data-k="weight" data-num type="number" inputmode="numeric" min="20" max="800"></div>
+      <div class="field"><label for="bc">Ballistic coefficient <small>Set for you by the table</small></label>
+        <div class="seg" id="model" role="group" aria-label="BC type" style="width:104px"><button data-m="G7">G7</button><button data-m="G1">G1</button></div>
+        <input id="bc" data-k="bc" data-num type="number" inputmode="decimal" min="0.05" max="1.5" step="0.001" style="width:84px"></div>
+    </details>
+    <details class="fold"><summary>Fine tuning</summary>
+      <div class="field"><label for="altitude">Elevation <small>feet above sea level</small></label><input id="altitude" data-k="altitude" data-num type="number" inputmode="numeric" min="-500" max="15000"></div>
+      <div class="field"><label for="temp">Temperature <small>°F</small></label><input id="temp" data-k="temp" data-num type="number" min="-40" max="120"></div>
+      <div class="field"><label for="zone">Kill zone height <small>Inches. 6 is on the cautious side for deer.</small></label><input id="zone" data-k="zone" data-num type="number" inputmode="decimal" min="1" max="20" step="0.5"></div>
+      <div class="field"><label for="sightHeight">Scope height <small>Inches, center of bore to center of scope</small></label><input id="sightHeight" data-k="sightHeight" data-num type="number" inputmode="decimal" min="0" max="5" step="0.05"></div>
+    </details>
+    <p id="setupmsg" role="status" style="margin:14px 0"></p>
+    <p><button class="btn" id="done">Save and go shoot</button></p>
   </section>
 </main>
 <nav aria-label="Screens">
@@ -256,11 +215,12 @@ const AMMO = {
 };
 const { label:_, ...first } = AMMO.cx;
 let S = { ammo:'cx', ...first, click:'mil1', zero:200, sightHeight:1.5, zone:6, altitude:0, temp:59,
-  cardMax:500, confirmed:false, ready:false, yards:160, mph:0, from:'L' };
+  cardMax:500, confirmed:false, ready:false, yards:160, mph:0 };
 try {
   const saved = JSON.parse(localStorage.getItem('dope') || '{}');
   if (saved.ready || saved.ammo === 'custom') S = { ...S, ...saved }; // otherwise it is only an old sample setup
 } catch {}
+S.mph = 0; // never carry yesterday's wind into today
 if (!S.box) S.box = AMMO[S.ammo]?.box || { zero:200, speed:[], drop:[] };
 const save = () => { try { localStorage.setItem('dope', JSON.stringify(S)); } catch {} };
 
@@ -283,72 +243,61 @@ function deadOn() {
   return { far: Math.floor(far / 5) * 5, high };
 }
 
+const inches = (n) => { const r = Math.round(Math.abs(n)); return r < 1 ? 'under 1″' : `${r}″`; };
+// The instruction for a distance: null means aim dead on, otherwise clicks (+up, -down).
+const order = (yd) => isDead(yd) ? null : clicks(-T.at(yd).path, yd, CLICKS[S.click]);
+const GRID = [100, 150, 200, 250, 300, 350, 400, 450, 500];
+
 function drawShoot() {
-  $('unchecked').hidden = S.ready;
   S.yards = Math.min(S.yards, T.max);
-  const yd = S.yards, r = T.at(yd), n = clicks(-r.path, yd, CLICKS[S.click]);
-  if (document.activeElement !== $('yards')) $('yards').value = S.yards;
-  $('slide').value = S.yards;
-  // True perspective: twice as far looks half as tall. Floor keeps it visible.
-  $('buck').style.transform = `scale(${Math.max(0.13, Math.min(0.92, 95 / yd)).toFixed(3)})`;
-  const was = $('answer').querySelector('strong')?.textContent;
-  const where = Math.abs(r.path) < 0.05 ? 'Right on at this distance.' : `Hits ${one(r.path)}″ ${r.path > 0 ? 'high' : 'low'}.`;
-  const dir = n > 0 ? 'up' : 'down';
-  if (isDead(yd)) {
+  const yd = S.yards, r = T.at(yd), n = order(yd), d = deadOn(), c = CLICKS[S.click];
+  $('using').className = S.ready ? 'using' : 'using check';
+  $('using').textContent = S.ready ? `${S.name} · zeroed at ${S.zero} · ${c.label} clicks` : 'Tap to check your ammo and scope first';
+  if (document.activeElement !== $('yards')) $('yards').value = yd;
+
+  // Wind needs no left/right input: you always aim into it.
+  const drift = r.drift * S.mph;
+  const wind = !S.mph ? '' : drift < 0.5 ? '<div>Wind won’t matter here.</div>'
+    : `<div><b>Aim ${inches(drift)} into the wind</b>, half if angled.</div>`;
+  if (n === null) {
     $('answer').className = 'answer quiet';
-    $('answer').innerHTML = `<strong>Aim dead on</strong><div>${where} Leave the scope alone.${n ? ` (Exact would be ${plural(Math.abs(n))} ${dir}.)` : ''}</div>`;
+    $('answer').innerHTML = `<strong>Aim dead on</strong><div>Don’t touch the scope${d.high || yd > d.far ? '' : ` out to ${d.far} yards`}.</div>${wind}`;
   } else {
     $('answer').className = 'answer';
-    $('answer').innerHTML = `<strong>${plural(Math.abs(n))} ${dir}</strong><div>${dialText(n)} ${dir} from your ${S.zero}-yard zero. Without dialing it hits ${one(r.path)}″ ${r.path > 0 ? 'high' : 'low'}. Dial back to zero after the shot.</div>`;
+    $('answer').innerHTML = `<strong>${plural(Math.abs(n))} ${n < 0 ? 'down' : 'up'}</strong><div>Turret to ${n < 0 ? '−' : ''}${dialText(n)}. Back to 0 after.</div>${wind}`;
   }
-  if (was && was !== $('answer').querySelector('strong').textContent) {
-    $('answer').classList.remove('stamp'); void $('answer').offsetWidth; $('answer').classList.add('stamp');
-  }
-  const drift = r.drift * S.mph, w = clicks(drift, yd, CLICKS[S.click]), into = S.from === 'L' ? 'left' : 'right';
   document.querySelectorAll('#mph button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.mph === S.mph));
-  document.querySelectorAll('#from button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.from === S.from));
-  $('from').hidden = !S.mph;
-  $('windsay').innerHTML = S.mph
-    ? `<b>Aim ${one(drift)}″ ${into}</b>, or dial ${plural(w)} ${into}. For wind blowing straight across; use half if it is quartering.`
-    : '';
-
-  // Target picture: where the bullet lands if you hold center and touch nothing.
-  const x = S.from === 'L' ? drift : -drift, R = S.zone / 2;
-  const span = Math.max(R * 1.5, Math.abs(r.path) * 1.15, drift * 1.15), k = 94 / span;
-  const hx = (100 + x * k).toFixed(1), hy = (100 - r.path * k).toFixed(1);
-  $('target').innerHTML = `
-    <circle cx="100" cy="100" r="${R * k}" fill="var(--fill)" stroke="var(--ink)" stroke-width="2"/>
-    <circle cx="100" cy="100" r="${R * k * .5}" fill="none" stroke="var(--line)" stroke-width="1"/>
-    <path d="M100 4V196M4 100H196" stroke="var(--soft)" stroke-width="1"/>
-    <g transform="translate(${hx} ${hy})"><path d="M0-11L3-7L8-8L7-3L11 0L7 4L8 8L3 7L-1 11L-4 7L-8 7L-7 3L-11-1L-7-4L-8-8L-3-7Z" fill="var(--accent)"/><circle r="5" fill="#160d08"/></g>`;
-  const cap = `Bullet hole: where it lands at ${yd} yards if you aim at the center and touch nothing. Circle: ${S.zone}″ kill zone.`;
-  $('target').setAttribute('aria-label', cap); $('targetcap').textContent = cap;
-  const d = deadOn();
-  $('facts').innerHTML = [['Dead on out to', d.high ? `${d.far} yd*` : `${d.far} yd`], ['Speed', `${Math.round(r.speed)} fps`], ['Energy', `${Math.round(r.energy)} ft-lb`]]
-    .map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('') ;
-  if (d.high) $('targetcap').textContent += ` *With this zero it hits above the kill zone partway there.`;
+  $('grid').innerHTML = GRID.filter((y) => y <= T.max).map((y) => {
+    const k = order(y);
+    return `<button data-yd="${y}" aria-pressed="${y === yd}"><b>${y}</b>${k === null ? 'dead on' : `<span class="dial">${Math.abs(k)} ${k < 0 ? 'down' : 'up'}</span>`}</button>`;
+  }).join('');
+  const w = clicks(drift, yd, c);
+  $('facts').innerHTML = [
+    ['If you don’t dial, it hits', Math.abs(r.path) < 0.05 ? 'right on' : `${one(r.path)}″ ${r.path > 0 ? 'high' : 'low'}`],
+    ...(S.mph ? [[`${S.mph} mph crosswind pushes it`, `${one(drift)}″ (${plural(w)})`]] : []),
+    ['Speed when it hits', `${Math.round(r.speed)} fps`], ['Energy when it hits', `${Math.round(r.energy)} ft-lb`],
+  ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 }
 
-const Z = { d:100, v:0, h:0, vs:-1, hs:1 };
+const Z = { d:0, v:0, h:0, vs:-1, hs:1 };
 function drawZero() {
-  const aim = (y) => { const p = T.at(y).path; return Math.abs(p) < 0.05 ? 'right at your aim point' : `<b>${one(p)}″ ${p > 0 ? 'high' : 'low'}</b>`; };
-  const steps = [];
-  if (S.zero > 25) steps.push(`Start at 25 yards to get on paper. You want to hit ${aim(25)}.`);
-  if (S.zero > 100) steps.push(`Move to 100 yards. You want to hit ${aim(100)}.`);
-  steps.push(`Finish at ${S.zero} yards, hitting right at your aim point. Then set the turret to read 0.`);
-  steps.push(`Check it at ${S.zero + 100} yards without dialing. It should hit ${aim(S.zero + 100)}.`);
-  $('plan').innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
+  const stops = [25, 50, 100].filter((y) => y < S.zero).concat(S.zero);
+  if (!stops.includes(Z.d)) Z.d = stops[0];
+  const want = T.at(Z.d).path, on = Math.abs(want) < 0.05, c = CLICKS[S.click];
+  const spot = (p) => Math.abs(p) < 0.05 ? 'right where you aim' : `${one(p)}″ ${p > 0 ? 'high' : 'low'}`;
+  $('plan').textContent = S.zero > 100 ? `Start at 25 yards, move to 100, finish at ${S.zero}.` : S.zero > 25 ? `Start at 25 yards, finish at ${S.zero}.` : 'Shoot at 25 yards.';
+  $('zds').innerHTML = stops.map((y) => `<button data-d="${y}" aria-pressed="${y === Z.d}">${y}</button>`).join('');
+  $('goal').innerHTML = `At ${Z.d} yards you want to hit <b>${spot(want)}</b>.`;
   document.querySelectorAll('#zvs button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === Z.vs));
   document.querySelectorAll('#zhs button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === Z.hs));
-  if (!(Z.d >= 10 && Z.d <= 600)) { $('fix').innerHTML = '<div>Enter a target distance from 10 to 600 yards.</div>'; return; }
-  if ($('zv').value === '' && $('zh').value === '') { $('fix').innerHTML = '<div>Enter where your group landed to get the clicks.</div>'; return; }
-  const want = T.at(Z.d).path, c = CLICKS[S.click];
-  const up = clicks(want - Z.v * Z.vs, Z.d, c), right = clicks(-Z.h * Z.hs, Z.d, c);
-  const parts = [];
+  $('after').innerHTML = Z.d === S.zero ? `When you’re on, set the turret to 0. Then shoot ${S.zero + 100} yards without dialing. It should hit <b>${spot(T.at(S.zero + 100).path)}</b>.` : '';
+  $('fix').className = 'answer quiet';
+  if ($('zv').value === '' && $('zh').value === '') { $('fix').innerHTML = '<div>Enter where your group hit.</div>'; return; }
+  const up = clicks(want - Z.v * Z.vs, Z.d, c), right = clicks(-Z.h * Z.hs, Z.d, c), parts = [];
   if (up) parts.push(`${plural(Math.abs(up))} ${up > 0 ? 'up' : 'down'}`);
   if (right) parts.push(`${plural(Math.abs(right))} ${right > 0 ? 'right' : 'left'}`);
-  const goal = Math.abs(want) < 0.05 ? 'at your aim point' : `${one(want)}″ ${want > 0 ? 'high' : 'low'}`;
-  $('fix').innerHTML = `<strong>${parts.length ? parts.join('<br>') : 'No change needed'}</strong><div>Puts the group ${goal} at ${Z.d} yards, which is right for a ${S.zero}-yard zero.</div>`;
+  if (parts.length) $('fix').className = 'answer';
+  $('fix').innerHTML = `<strong>${parts.length ? parts.join('<br>') : 'You’re on'}</strong>${parts.length ? '<div>Then shoot another group.</div>' : ''}`;
 }
 
 function cardHTML(kind) {
@@ -357,15 +306,15 @@ function cardHTML(kind) {
   if (!rows.includes(S.zero) && S.zero >= 100 && S.zero <= S.cardMax) { rows.push(S.zero); rows.sort((a, b) => a - b); }
   const body = rows.map((y) => {
     const r = T.at(y), n = clicks(-r.path, y, c), w = r.drift * 10;
-    const cl = y === S.zero ? 'ZERO' : isDead(y) && y < S.zero ? 'hold' : `${n < 0 ? '↓' : ''}${Math.abs(n)}`;
+    const cl = y === S.zero ? 'ZERO' : isDead(y) ? 'dead on' : `${n < 0 ? '↓' : ''}${Math.abs(n)}`;
     const dial = /\d/.test(cl) ? +(Math.abs(n) * c.step).toFixed(3) : '';
     const p = Math.abs(r.path) < 0.05 ? '0' : `<i>${r.path > 0 ? '+' : '−'}</i>${one(r.path)}`;
     return `<tr class="${isDead(y) ? 'near' : ''}"><td>${y}</td><td class="c">${cl}</td>${pocket ? `<td>${dial}</td>` : ''}<td>${p}</td><td>${one(w)}</td></tr>`;
   }).join('');
   const d = deadOn();
   const rule = d.high ? 'Shaded rows: aim dead on' : `Aim dead on to ${d.far} yd (shaded)`;
-  const row = ((pocket ? 3.6 : 2.2) / rows.length).toFixed(3); // fill the card, however many rows
-  return `<div class="card ${kind}" style="--row:${row}in">
+  const row = ((pocket ? 3.62 : 2.26) / rows.length).toFixed(3); // fill the card, however many rows
+  return `<div class="card ${kind}" style="--row:${row}in${rows.length > 16 ? ';font-size:10.5pt' : ''}">
     <header><span>${esc(S.name)}</span><span>${S.zero} zero</span></header>
     <p class="rule">${rule}</p>
     <table><thead><tr><th>Yards</th><th>Clicks<br>up</th>${pocket ? `<th>${c.unit}</th>` : ''}<th>Hits<br>inches</th><th>10 mph<br>wind, in</th></tr></thead><tbody>${body}</tbody></table>
@@ -447,17 +396,16 @@ document.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => go(b.dat
 
 const setYards = (y) => { S.yards = Math.max(25, Math.min(T.max, Math.round(y))); drawShoot(); save(); };
 document.querySelectorAll('[data-step]').forEach((b) => b.onclick = () => setYards(S.yards + +b.dataset.step));
-$('slide').oninput = (e) => setYards(+e.target.value);
+$('grid').onclick = (e) => { const b = e.target.closest('[data-yd]'); if (b) setYards(+b.dataset.yd); };
 $('yards').onfocus = (e) => e.target.select();
 $('yards').oninput = (e) => { if (+e.target.value >= 25) setYards(+e.target.value); };
 $('yards').onblur = () => setTimeout(drawShoot);
 $('yards').onkeydown = (e) => { if (e.key === 'Enter') e.target.blur(); };
-$('mph').innerHTML = [0, 5, 10, 15, 20].map((m) => `<button data-mph="${m}">${m || 'None'}</button>`).join('');
+$('mph').innerHTML = [0, 5, 10, 15, 20].map((m) => `<button data-mph="${m}">${m}</button>`).join('');
 $('mph').onclick = (e) => { if (e.target.dataset.mph) { S.mph = +e.target.dataset.mph; drawShoot(); save(); } };
-$('from').onclick = (e) => { if (e.target.dataset.from) { S.from = e.target.dataset.from; drawShoot(); save(); } };
 
-$('zd').value = Z.d;
-$('zd').oninput = (e) => { Z.d = +e.target.value; drawZero(); };
+// A new distance means a new group, so clear the old one.
+$('zds').onclick = (e) => { if (e.target.dataset.d) { Object.assign(Z, { d: +e.target.dataset.d, v: 0, h: 0 }); $('zv').value = $('zh').value = ''; drawZero(); } };
 $('zv').oninput = (e) => { Z.v = Math.abs(+e.target.value); drawZero(); };
 $('zh').oninput = (e) => { Z.h = Math.abs(+e.target.value); drawZero(); };
 $('zvs').onclick = (e) => { if (e.target.dataset.v) { Z.vs = +e.target.dataset.v; drawZero(); } };
@@ -475,6 +423,7 @@ function change(patch) {
 }
 document.querySelectorAll('[data-k]').forEach((el) => el.onchange = () => {
   const k = el.dataset.k;
+  if (el.closest('#setup')) el.closest('.field').after($('setupmsg')); // show problems next to the field
   if (el.type === 'checkbox') return change({ [k]: el.checked });
   if (!('num' in el.dataset)) return change({ [k]: el.value.trim() });
   const v = parseFloat(el.value);
@@ -488,7 +437,7 @@ $('model').onclick = (e) => { if (e.target.dataset.m && e.target.dataset.m !== S
 $('ammo').onchange = (e) => {
   const a = AMMO[e.target.value];
   $('boxmsg').textContent = '';
-  if (!a) { change({ ammo: 'custom', name: '7mm PRC', box: { zero: 200, speed: [], drop: [] } }); return drawBox(); }
+  if (!a) { change({ ammo: 'custom', name: '7mm PRC', box: { zero: 200, speed: [], drop: [] } }); $('own').open = true; return drawBox(); }
   const { label, ...load } = a; change({ ammo: e.target.value, ...load }); drawBox();
 };
 $('done').onclick = () => { S.ready = true; draw(); go('shoot'); };
