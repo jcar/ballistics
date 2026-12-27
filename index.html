@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rifle Dope</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#ff7a1a">
+<style>
+:root {
+  --bg:#fff; --ink:#14181a; --soft:#525b5f; --line:#c9cfd1; --fill:#eef1f1;
+  --blaze:#ff7a1a; --on-blaze:#14181a; --hit:#c23b00;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#111516; --ink:#f1f4f3; --soft:#a8b2b4; --line:#3a4447; --fill:#1e2527; --hit:#ff8a3d; }
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-variant-numeric:tabular-nums; }
+main { max-width:520px; margin:0 auto; padding:16px 16px calc(92px + env(safe-area-inset-bottom)); }
+h1 { font-size:24px; line-height:1.2; margin:4px 0 12px; }
+h2 { font-size:18px; line-height:1.3; margin:28px 0 8px; }
+p { margin:0 0 12px; } .soft { color:var(--soft); }
+button, input, select { font:inherit; color:inherit; }
+button { cursor:pointer; touch-action:manipulation; }
+:focus-visible { outline:3px solid var(--blaze); outline-offset:2px; }
+
+nav { position:fixed; inset:auto 0 0; display:flex; background:var(--bg); border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom); z-index:2; }
+nav button { flex:1; min-height:60px; border:0; background:none; font-weight:600; color:var(--soft); }
+nav button[aria-current=page] { color:var(--ink); box-shadow:inset 0 5px 0 var(--blaze); }
+
+.notice { display:flex; gap:12px; align-items:center; justify-content:space-between; background:var(--fill);
+  border-radius:10px; padding:10px 12px; margin-bottom:14px; font-size:15px; }
+.btn { min-height:48px; padding:0 18px; border-radius:10px; border:0; background:var(--blaze); color:var(--on-blaze); font-weight:700; white-space:nowrap; }
+
+.range { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.range .step { width:64px; height:64px; flex:none; border-radius:12px; border:1px solid var(--line); background:var(--fill); font-size:20px; font-weight:700; }
+.range label { flex:1; text-align:center; }
+.range input { width:100%; border:0; background:none; text-align:center; font-size:68px; line-height:1; font-weight:750; padding:0; letter-spacing:-.02em; appearance:textfield; -moz-appearance:textfield; }
+.range input::-webkit-inner-spin-button { display:none; -webkit-appearance:none; }
+.range span { display:block; color:var(--soft); font-size:15px; }
+input[type=range] { width:100%; height:44px; accent-color:var(--blaze); margin:4px 0; }
+
+.answer { background:var(--blaze); color:var(--on-blaze); border-radius:14px; padding:16px 18px; margin:6px 0 14px; }
+.answer.quiet { background:var(--ink); color:var(--bg); }
+.answer strong { display:block; font-size:38px; line-height:1.1; font-weight:800; letter-spacing:-.01em; }
+.answer div { margin-top:6px; font-size:17px; }
+
+.seg { display:flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.seg button { flex:1; min-height:48px; border:0; border-left:1px solid var(--line); background:none; font-weight:600; padding:0 4px; }
+.seg button:first-child { border-left:0; }
+.seg button[aria-pressed=true] { background:var(--ink); color:var(--bg); }
+.seg button:focus-visible { outline-offset:-3px; }
+.wind { display:grid; grid-template-columns:1fr; gap:8px; }
+figure { margin:18px 0 0; } figcaption { font-size:15px; color:var(--soft); margin-top:6px; text-align:center; }
+svg { display:block; width:100%; max-width:290px; margin:0 auto; }
+.facts { display:flex; margin:18px 0 0; border-top:1px solid var(--line); }
+.facts div { flex:1; padding:10px 0; } .facts dt { font-size:14px; color:var(--soft); } .facts dd { margin:0; font-weight:700; }
+
+.field { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:9px 0; border-bottom:1px solid var(--line); }
+.field > label, .field > span { flex:1; } .field small { display:block; color:var(--soft); font-size:14px; line-height:1.35; }
+.field input[type=number], .field input[type=text], .field select { min-height:48px; border:1px solid var(--line); border-radius:8px; background:var(--bg); padding:0 10px; width:112px; text-align:right; font-weight:600; }
+.field select, .field input[type=text] { width:212px; text-align:left; }
+.field .seg { width:136px; }
+.field input[type=checkbox] { width:28px; height:28px; accent-color:var(--blaze); }
+.pair { display:flex; gap:8px; }
+
+table.box { width:100%; border-collapse:collapse; margin:10px 0 12px; }
+.box th { font-size:14px; font-weight:400; color:var(--soft); text-align:left; padding:4px 6px 4px 0; }
+.box td { padding:4px 6px 4px 0; white-space:nowrap; } .box td:first-child { font-weight:700; }
+.box input { width:78px; min-height:48px; border:1px solid var(--line); border-radius:8px; background:var(--bg); padding:0 8px; text-align:right; font-weight:600; appearance:textfield; -moz-appearance:textfield; }
+.box input::-webkit-inner-spin-button { display:none; -webkit-appearance:none; }
+.box small { color:var(--soft); font-size:14px; }
+
+ol.steps { padding-left:22px; margin:0 0 8px; } ol.steps li { margin-bottom:8px; }
+
+/* Printable cards: real inches on screen and on paper */
+#sheet { display:flex; flex-wrap:wrap; gap:.25in; justify-content:center; margin:18px 0; }
+.card { background:#fff; color:#000; border:1px dashed #777; padding:.1in; font:9pt/1.2 Arial,Helvetica,sans-serif; font-variant-numeric:tabular-nums; }
+.card.pocket { width:3in; height:5in; font-size:11pt; } .card.stock { width:2.25in; height:3.5in; padding:.08in; font-size:9.5pt; }
+.card header { display:flex; justify-content:space-between; font-weight:700; font-size:1.15em; border-bottom:2px solid #000; padding-bottom:2px; margin-bottom:2px; gap:6px; }
+.card p { margin:0 0 2px; font-size:7.5pt; line-height:1.25; }
+.card .rule { font-weight:700; font-size:8.5pt; } .card.stock .rule { font-size:7.5pt; }
+.card table { width:100%; border-collapse:collapse; }
+.card th { font-size:7pt; line-height:1.1; text-align:right; border-bottom:1px solid #000; padding:1px 2px; vertical-align:bottom; }
+.card td { text-align:right; padding:0 2px; border-bottom:1px solid #bbb; height:var(--row); line-height:1; }
+.card td:first-child, .card th:first-child { text-align:left; font-weight:700; }
+.card td.c { font-weight:700; font-size:1.15em; }
+.card tr.near td { background:#e4e4e4; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+@page { margin:.5in; }
+@media print {
+  body { background:#fff; }
+  body > :not(main), main > :not(#card), #card > :not(#sheet) { display:none !important; }
+  main { max-width:none; padding:0; } #sheet { justify-content:flex-start; margin:0; }
+  .card { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section id="shoot">
+    <div class="notice" id="unchecked" hidden>
+      <span>These numbers use sample ammo and scope settings, not yours yet.</span>
+      <button class="btn" data-go="setup">Set up</button>
+    </div>
+    <div class="range">
+      <button class="step" data-step="-10" aria-label="10 yards closer">−10</button>
+      <label><input id="yards" type="number" inputmode="numeric" min="25" max="1000" aria-label="Distance in yards"><span>yards to target</span></label>
+      <button class="step" data-step="10" aria-label="10 yards farther">+10</button>
+    </div>
+    <input id="slide" type="range" min="25" max="600" step="5" aria-label="Distance slider">
+    <div class="answer" id="answer" aria-live="polite"></div>
+    <div class="wind">
+      <span style="font-weight:600">Crosswind, mph</span>
+      <div class="seg" id="mph" role="group" aria-label="Crosswind speed"></div>
+      <div class="seg" id="from" role="group" aria-label="Wind direction">
+        <button data-from="L">Wind from left</button><button data-from="R">Wind from right</button>
+      </div>
+    </div>
+    <p id="windsay" style="margin-top:10px" aria-live="polite"></p>
+    <figure>
+      <svg id="target" viewBox="0 0 200 200" role="img"></svg>
+      <figcaption id="targetcap"></figcaption>
+    </figure>
+    <dl class="facts" id="facts"></dl>
+  </section>
+
+  <section id="zero" hidden>
+    <h1>Zero the rifle</h1>
+    <ol class="steps" id="plan"></ol>
+    <h2>Fix my group</h2>
+    <p class="soft">Shoot three, find the middle of the group, and measure from where you aimed.</p>
+    <div class="field"><label for="zd">Target distance <small>yards</small></label><input id="zd" type="number" inputmode="numeric" min="10" max="600"></div>
+    <div class="field"><label for="zv">Up or down <small>inches from aim point</small></label>
+      <div class="seg" id="zvs" role="group" aria-label="High or low"><button data-v="1">High</button><button data-v="-1">Low</button></div>
+      <input id="zv" type="number" inputmode="decimal" min="0" step="0.1" style="width:76px"></div>
+    <div class="field"><label for="zh">Left or right <small>inches from aim point</small></label>
+      <div class="seg" id="zhs" role="group" aria-label="Left or right"><button data-v="-1">Left</button><button data-v="1">Right</button></div>
+      <input id="zh" type="number" inputmode="decimal" min="0" step="0.1" style="width:76px"></div>
+    <div class="answer" id="fix" style="margin-top:16px" aria-live="polite"></div>
+  </section>
+
+  <section id="card" hidden>
+    <h1>Reference card</h1>
+    <p>Prints a 3×5 pocket card and a small one to tape on the stock. Print at 100% scale, cut on the dashes, and cover with clear packing tape.</p>
+    <div class="field"><label for="cardMax">Farthest distance</label>
+      <select id="cardMax" data-k="cardMax" data-num><option value="400">400 yards</option><option value="500">500 yards</option><option value="600">600 yards</option><option value="800">800 yards</option></select></div>
+    <div class="field"><label for="confirmed">I shot these distances and they match <small>Until then the card is marked “not confirmed”</small></label><input id="confirmed" data-k="confirmed" type="checkbox"></div>
+    <p style="margin-top:16px"><button class="btn" id="print">Print cards</button></p>
+    <div id="sheet"></div>
+  </section>
+
+  <section id="setup" hidden>
+    <h1>Setup</h1>
+    <h2>Ammo</h2>
+    <div class="field"><label for="ammo">Load</label><select id="ammo"></select></div>
+    <div class="field"><label for="name">Name on card</label><input id="name" data-k="name" type="text" maxlength="26"></div>
+    <div class="field"><label for="velocity">Muzzle velocity <small>fps. Use a chronograph reading if you have one; the box number comes from a 24″ barrel.</small></label><input id="velocity" data-k="velocity" data-num type="number" inputmode="numeric" min="1000" max="4500"></div>
+    <div class="field"><label for="weight">Bullet weight <small>grains</small></label><input id="weight" data-k="weight" data-num type="number" inputmode="numeric" min="20" max="800"></div>
+    <div class="field"><label for="bc">Ballistic coefficient <small>Pick G7 or G1 to match the number you typed</small></label>
+      <div class="seg" id="model" role="group" aria-label="BC type" style="width:104px"><button data-m="G7">G7</button><button data-m="G1">G1</button></div>
+      <input id="bc" data-k="bc" data-num type="number" inputmode="decimal" min="0.05" max="1.5" step="0.001" style="width:84px"></div>
+    <h2>Numbers off the box</h2>
+    <p class="soft">Type in what your ammo box lists. Fill in the speeds, the drops, or both, and leave the rest blank. Uses the muzzle velocity above.</p>
+    <div class="field"><label for="boxZero">Box was zeroed at <small>yards, usually 200</small></label><input id="boxZero" type="number" inputmode="numeric" min="25" max="500"></div>
+    <table class="box"><thead><tr><th>Yards</th><th>Speed, fps</th><th>Drop, inches</th><th>App says</th></tr></thead><tbody id="boxRows"></tbody></table>
+    <p id="boxmsg" role="status"></p>
+    <p><button class="btn" id="boxUse">Use these numbers</button></p>
+    <h2>Scope</h2>
+    <div class="field"><label for="click">One click equals <small>Printed on the turret cap</small></label><select id="click" data-k="click"></select></div>
+    <div class="field"><label for="zeroAt">Zero distance <small>yards</small></label><input id="zeroAt" data-k="zero" data-num type="number" inputmode="numeric" min="25" max="600"></div>
+    <div class="field"><label for="sightHeight">Scope height <small>Inches, center of bore to center of scope</small></label><input id="sightHeight" data-k="sightHeight" data-num type="number" inputmode="decimal" min="0" max="5" step="0.05"></div>
+    <h2>Hunt</h2>
+    <div class="field"><label for="zone">Kill zone height <small>Inches. 6 is on the cautious side for deer.</small></label><input id="zone" data-k="zone" data-num type="number" inputmode="decimal" min="1" max="20" step="0.5"></div>
+    <div class="field"><label for="altitude">Elevation <small>feet above sea level</small></label><input id="altitude" data-k="altitude" data-num type="number" inputmode="numeric" min="-500" max="15000"></div>
+    <div class="field"><label for="temp">Temperature <small>°F</small></label><input id="temp" data-k="temp" data-num type="number" min="-40" max="120"></div>
+    <p id="setupmsg" role="status" style="margin-top:14px"></p>
+    <p><button class="btn" id="done">This is my setup</button></p>
+  </section>
+</main>
+<nav aria-label="Screens">
+  <button data-go="shoot">Shoot</button><button data-go="zero">Zero</button><button data-go="card">Card</button><button data-go="setup">Setup</button>
+</nav>
+
+<script src="ballistics.js"></script>
+<script>
+const { solve, fitBox, clicks, CLICKS } = Ballistics;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+// Velocity: Hornady product pages. BC: published G7 values, checked against Hornady's drop tables (test.js).
+const AMMO = {
+  eldx: { label:'Hornady 175 ELD-X', name:'175 ELD-X', velocity:3000, weight:175, bc:.347, model:'G7',
+    box:{ zero:200, speed:[2861,2727,2597,2470,2347], drop:[1.4,0,6,17.2,34.2] } },
+  eldm: { label:'Hornady 180 ELD Match', name:'180 ELD Match', velocity:2975, weight:180, bc:.401, model:'G7',
+    box:{ zero:200, speed:[2855,2739,2626,2516,2408], drop:[1.4,0,6,17.1,33.7] } },
+  cx:   { label:'Hornady 160 CX', name:'160 CX', velocity:3000, weight:160, bc:.300, model:'G7',
+    box:{ zero:200, speed:[2840,2686,2537,2393,2254], drop:[1.5,0,6.2,17.9,35.6] } },
+};
+const { label:_, ...first } = AMMO.cx;
+let S = { ammo:'cx', ...first, click:'mil1', zero:200, sightHeight:1.5, zone:6, altitude:0, temp:59,
+  cardMax:500, confirmed:false, ready:false, yards:160, mph:0, from:'L' };
+try {
+  const saved = JSON.parse(localStorage.getItem('dope') || '{}');
+  if (saved.ready || saved.ammo === 'custom') S = { ...S, ...saved }; // otherwise it is only an old sample setup
+} catch {}
+if (!S.box) S.box = AMMO[S.ammo]?.box || { zero:200, speed:[], drop:[] };
+const save = () => { try { localStorage.setItem('dope', JSON.stringify(S)); } catch {} };
+
+let T; // current trajectory
+const compute = () => { T = solve(S, S.altitude, S.temp, 1000); };
+
+const one = (n) => Math.abs(n).toFixed(1);
+const plural = (n) => `${n} click${n === 1 ? '' : 's'}`;
+const dialText = (n) => { const c = CLICKS[S.click]; return `${+(Math.abs(n) * c.step).toFixed(3)} ${c.unit}`; };
+const isDead = (yd) => Math.abs(T.at(yd).path) <= S.zone / 2;
+// Farthest distance you can hold dead center and still land in the kill zone.
+function deadOn() {
+  let far = 0, high = false;
+  for (let y = 25; y <= T.max; y++) {
+    const p = T.at(y).path;
+    if (p > S.zone / 2) high = true;
+    if (p < -S.zone / 2 && y > S.zero) break;
+    far = y;
+  }
+  return { far: Math.floor(far / 5) * 5, high };
+}
+
+function drawShoot() {
+  $('unchecked').hidden = S.ready;
+  S.yards = Math.min(S.yards, T.max);
+  const yd = S.yards, r = T.at(yd), n = clicks(-r.path, yd, CLICKS[S.click]);
+  if (document.activeElement !== $('yards')) $('yards').value = S.yards;
+  $('slide').value = S.yards;
+  const where = Math.abs(r.path) < 0.05 ? 'Right on at this distance.' : `Hits ${one(r.path)}″ ${r.path > 0 ? 'high' : 'low'}.`;
+  const dir = n > 0 ? 'up' : 'down';
+  if (isDead(yd)) {
+    $('answer').className = 'answer quiet';
+    $('answer').innerHTML = `<strong>Aim dead on</strong><div>${where} Leave the scope alone.${n ? ` (Exact would be ${plural(Math.abs(n))} ${dir}.)` : ''}</div>`;
+  } else {
+    $('answer').className = 'answer';
+    $('answer').innerHTML = `<strong>${plural(Math.abs(n))} ${dir}</strong><div>${dialText(n)} ${dir} from your ${S.zero}-yard zero. Without dialing it hits ${one(r.path)}″ ${r.path > 0 ? 'high' : 'low'}. Dial back to zero after the shot.</div>`;
+  }
+  const drift = r.drift * S.mph, w = clicks(drift, yd, CLICKS[S.click]), into = S.from === 'L' ? 'left' : 'right';
+  document.querySelectorAll('#mph button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.mph === S.mph));
+  document.querySelectorAll('#from button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.from === S.from));
+  $('from').hidden = !S.mph;
+  $('windsay').innerHTML = S.mph
+    ? `<b>Aim ${one(drift)}″ ${into}</b>, or dial ${plural(w)} ${into}. For wind blowing straight across; use half if it is quartering.`
+    : '';
+
+  // Target picture: where the bullet lands if you hold center and touch nothing.
+  const x = S.from === 'L' ? drift : -drift, R = S.zone / 2;
+  const span = Math.max(R * 1.5, Math.abs(r.path) * 1.15, drift * 1.15), k = 94 / span;
+  $('target').innerHTML = `
+    <circle cx="100" cy="100" r="${R * k}" fill="var(--fill)" stroke="var(--soft)" stroke-width="1.5"/>
+    <path d="M100 4V196M4 100H196" stroke="var(--line)" stroke-width="1"/>
+    <circle cx="${100 + x * k}" cy="${100 - r.path * k}" r="6" fill="var(--hit)" stroke="var(--bg)" stroke-width="2"/>`;
+  const cap = `Orange dot: where it lands at ${yd} yards if you aim at the center and touch nothing. Circle: ${S.zone}″ kill zone.`;
+  $('target').setAttribute('aria-label', cap); $('targetcap').textContent = cap;
+  const d = deadOn();
+  $('facts').innerHTML = [['Dead on out to', d.high ? `${d.far} yd*` : `${d.far} yd`], ['Speed', `${Math.round(r.speed)} fps`], ['Energy', `${Math.round(r.energy)} ft-lb`]]
+    .map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('') ;
+  if (d.high) $('targetcap').textContent += ` *With this zero it hits above the kill zone partway there.`;
+}
+
+const Z = { d:100, v:0, h:0, vs:-1, hs:1 };
+function drawZero() {
+  const aim = (y) => { const p = T.at(y).path; return Math.abs(p) < 0.05 ? 'right at your aim point' : `<b>${one(p)}″ ${p > 0 ? 'high' : 'low'}</b>`; };
+  const steps = [];
+  if (S.zero > 25) steps.push(`Start at 25 yards to get on paper. You want to hit ${aim(25)}.`);
+  if (S.zero > 100) steps.push(`Move to 100 yards. You want to hit ${aim(100)}.`);
+  steps.push(`Finish at ${S.zero} yards, hitting right at your aim point. Then set the turret to read 0.`);
+  steps.push(`Check it at ${S.zero + 100} yards without dialing. It should hit ${aim(S.zero + 100)}.`);
+  $('plan').innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
+  document.querySelectorAll('#zvs button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === Z.vs));
+  document.querySelectorAll('#zhs button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === Z.hs));
+  if (!(Z.d >= 10 && Z.d <= 600)) { $('fix').innerHTML = '<div>Enter a target distance from 10 to 600 yards.</div>'; return; }
+  if ($('zv').value === '' && $('zh').value === '') { $('fix').innerHTML = '<div>Enter where your group landed to get the clicks.</div>'; return; }
+  const want = T.at(Z.d).path, c = CLICKS[S.click];
+  const up = clicks(want - Z.v * Z.vs, Z.d, c), right = clicks(-Z.h * Z.hs, Z.d, c);
+  const parts = [];
+  if (up) parts.push(`${plural(Math.abs(up))} ${up > 0 ? 'up' : 'down'}`);
+  if (right) parts.push(`${plural(Math.abs(right))} ${right > 0 ? 'right' : 'left'}`);
+  const goal = Math.abs(want) < 0.05 ? 'at your aim point' : `${one(want)}″ ${want > 0 ? 'high' : 'low'}`;
+  $('fix').innerHTML = `<strong>${parts.length ? parts.join('<br>') : 'No change needed'}</strong><div>Puts the group ${goal} at ${Z.d} yards, which is right for a ${S.zero}-yard zero.</div>`;
+}
+
+function cardHTML(kind) {
+  const c = CLICKS[S.click], pocket = kind === 'pocket', rows = [];
+  for (let y = 100; y <= Math.min(S.cardMax, T.max); y += (pocket && y >= 200 && y < 400) ? 25 : (!pocket && S.cardMax > 600 && y >= 400) ? 100 : 50) rows.push(y);
+  if (!rows.includes(S.zero) && S.zero >= 100 && S.zero <= S.cardMax) { rows.push(S.zero); rows.sort((a, b) => a - b); }
+  const body = rows.map((y) => {
+    const r = T.at(y), n = clicks(-r.path, y, c), w = r.drift * 10;
+    const cl = y === S.zero ? 'ZERO' : isDead(y) && y < S.zero ? 'hold' : `${n < 0 ? '↓' : ''}${Math.abs(n)}`;
+    const dial = /\d/.test(cl) ? +(Math.abs(n) * c.step).toFixed(3) : '';
+    const p = Math.abs(r.path) < 0.05 ? '0' : (r.path > 0 ? '+' : '−') + one(r.path);
+    return `<tr class="${isDead(y) ? 'near' : ''}"><td>${y}</td><td class="c">${cl}</td>${pocket ? `<td>${dial}</td>` : ''}<td>${p}</td><td>${one(w)}</td></tr>`;
+  }).join('');
+  const d = deadOn();
+  const rule = d.high ? 'Shaded rows: aim dead on' : `Aim dead on to ${d.far} yd (shaded)`;
+  const row = ((pocket ? 3.72 : 2.32) / rows.length).toFixed(3); // fill the card, however many rows
+  return `<div class="card ${kind}" style="--row:${row}in">
+    <header><span>${esc(S.name)}</span><span>${S.zero} zero</span></header>
+    <p class="rule">${rule}</p>
+    <table><thead><tr><th>Yards</th><th>Clicks<br>up</th>${pocket ? `<th>${c.unit}</th>` : ''}<th>Hits<br>inches</th><th>10 mph<br>wind, in</th></tr></thead><tbody>${body}</tbody></table>
+    <p style="margin-top:3px">${S.velocity} fps · ${c.label} clicks · ${S.temp}°F${pocket ? ` · ${S.altitude} ft · ${S.model} ${S.bc}` : ''}</p>
+    <p class="rule">Dial back to 0.${S.confirmed ? '' : ' NOT YET CONFIRMED.'}</p></div>`;
+}
+function drawCard() { $('sheet').innerHTML = cardHTML('pocket') + cardHTML('stock'); }
+
+function drawSetup() {
+  $('ammo').innerHTML = Object.entries(AMMO).map(([k, a]) => `<option value="${k}">${a.label}</option>`).join('') + '<option value="custom">Other ammo</option>';
+  $('ammo').value = S.ammo;
+  $('click').innerHTML = Object.entries(CLICKS).map(([k, c]) => `<option value="${k}">${c.label}</option>`).join('');
+  document.querySelectorAll('[data-k]').forEach((el) => {
+    if (el.type === 'checkbox') el.checked = S[el.dataset.k]; else if (el !== document.activeElement) el.value = S[el.dataset.k];
+  });
+  document.querySelectorAll('#model button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === S.model));
+}
+// Box table. Drops are typed without a minus sign (phone keypads often lack one):
+// closer than the box's zero is high, farther is low.
+const BOX_YARDS = [100, 200, 300, 400, 500];
+const side = (y, zero) => y < zero ? 'high' : 'low';
+function drawBox() {
+  const B = S.box;
+  $('boxZero').value = B.zero;
+  $('boxRows').innerHTML = BOX_YARDS.map((y, i) => `<tr><td>${y}</td>
+    <td><input type="number" inputmode="numeric" data-speed="${i}" value="${B.speed[i] ?? ''}" aria-label="Speed at ${y} yards"></td>
+    <td>${y === B.zero ? 'zero' : `<input type="number" inputmode="decimal" step="0.1" min="0" data-drop="${i}" value="${B.drop[i] ?? ''}" aria-label="Inches ${side(y, B.zero)} at ${y} yards"> <small>${side(y, B.zero)}</small>`}</td>
+    <td data-says="${i}"></td></tr>`).join('');
+  drawSays();
+}
+// What the current load does under the box's own conditions, to compare side by side.
+function drawSays() {
+  let t; try { t = solve({ ...S, zero: S.box.zero, sightHeight: 1.5 }, 0, 59, 501); } catch { return; }
+  document.querySelectorAll('[data-says]').forEach((td) => {
+    const y = BOX_YARDS[td.dataset.says], p = t.at(y).path;
+    td.textContent = y > t.max ? '' : y === S.box.zero ? 'zero' : `${one(p)} ${p > 0 ? 'high' : 'low'}`;
+  });
+}
+function readBox() {
+  const num = (el) => el && el.value !== '' ? Math.abs(+el.value) : null;
+  const get = (kind) => BOX_YARDS.map((_, i) => num(document.querySelector(`[data-${kind}="${i}"]`)));
+  return { zero: Math.abs(+$('boxZero').value), speed: get('speed'), drop: get('drop') };
+}
+$('boxZero').onchange = () => {
+  const B = readBox();
+  if (B.zero >= 25 && B.zero <= 500) S.box = B; else $('boxmsg').textContent = 'The box zero has to be between 25 and 500 yards.';
+  drawBox(); save();
+};
+$('boxUse').onclick = () => {
+  const B = readBox(), say = (m) => { $('boxmsg').textContent = m; };
+  const rows = BOX_YARDS.map((yards, i) => ({ yards, speed: B.speed[i] || undefined,
+    path: B.drop[i] == null || yards === B.zero ? undefined : B.drop[i] * (yards < B.zero ? 1 : -1) }))
+    .filter((r) => r.speed || r.path != null);
+  if (!rows.some((r) => r.yards >= 300)) return say('Enter at least one speed or drop at 300 yards or farther.');
+  let last = S.velocity;
+  for (const r of rows) if (r.speed) {
+    if (r.speed >= last) return say(`The speed at ${r.yards} yards should be lower than the one before it. Check for a typo.`);
+    last = r.speed;
+  }
+  let f; try { f = fitBox(S.velocity, B.zero, rows); } catch { f = null; }
+  if (!f || f.worst.path > 1 || f.worst.speed > 40)
+    return say(`Those numbers don’t fit a bullet leaving at ${S.velocity} fps. Check the muzzle velocity and look for a typo. Nothing was changed.`);
+  const off = [];
+  if (rows.some((r) => r.path != null)) off.push(`${Math.max(0.1, f.worst.path).toFixed(1)}″`);
+  if (rows.some((r) => r.speed)) off.push(`${Math.round(f.worst.speed)} fps`);
+  change({ box: B, bc: f.bc, model: 'G7', ammo: 'custom' });
+  drawBox();
+  say(`Done. The app now matches your numbers within ${off.join(' and ')}.`);
+};
+
+function draw() { drawShoot(); drawZero(); drawCard(); drawSetup(); drawSays(); save(); }
+
+function go(id) {
+  for (const s of ['shoot', 'zero', 'card', 'setup']) $(s).hidden = s !== id;
+  document.querySelectorAll('nav button').forEach((b) => b.dataset.go === id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  scrollTo(0, 0);
+}
+document.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => go(b.dataset.go));
+
+const setYards = (y) => { S.yards = Math.max(25, Math.min(T.max, Math.round(y))); drawShoot(); save(); };
+document.querySelectorAll('[data-step]').forEach((b) => b.onclick = () => setYards(S.yards + +b.dataset.step));
+$('slide').oninput = (e) => setYards(+e.target.value);
+$('yards').onfocus = (e) => e.target.select();
+$('yards').oninput = (e) => { if (+e.target.value >= 25) setYards(+e.target.value); };
+$('yards').onblur = () => setTimeout(drawShoot);
+$('yards').onkeydown = (e) => { if (e.key === 'Enter') e.target.blur(); };
+$('mph').innerHTML = [0, 5, 10, 15, 20].map((m) => `<button data-mph="${m}">${m || 'None'}</button>`).join('');
+$('mph').onclick = (e) => { if (e.target.dataset.mph) { S.mph = +e.target.dataset.mph; drawShoot(); save(); } };
+$('from').onclick = (e) => { if (e.target.dataset.from) { S.from = e.target.dataset.from; drawShoot(); save(); } };
+
+$('zd').value = Z.d;
+$('zd').oninput = (e) => { Z.d = +e.target.value; drawZero(); };
+$('zv').oninput = (e) => { Z.v = Math.abs(+e.target.value); drawZero(); };
+$('zh').oninput = (e) => { Z.h = Math.abs(+e.target.value); drawZero(); };
+$('zvs').onclick = (e) => { if (e.target.dataset.v) { Z.vs = +e.target.dataset.v; drawZero(); } };
+$('zhs').onclick = (e) => { if (e.target.dataset.v) { Z.hs = +e.target.dataset.v; drawZero(); } };
+
+// Any change to the inputs makes an earlier range confirmation stale.
+const LOAD_KEYS = ['velocity', 'weight', 'bc', 'model', 'zero', 'sightHeight', 'click'];
+function change(patch) {
+  const before = S;
+  S = { ...S, ...patch };
+  if (LOAD_KEYS.some((k) => k in patch && patch[k] !== before[k])) S.confirmed = false;
+  try { compute(); $('setupmsg').textContent = ''; }
+  catch { S = before; compute(); $('setupmsg').textContent = 'Those numbers don’t work together. Check velocity, BC and zero distance.'; }
+  draw();
+}
+document.querySelectorAll('[data-k]').forEach((el) => el.onchange = () => {
+  const k = el.dataset.k;
+  if (el.type === 'checkbox') return change({ [k]: el.checked });
+  if (!('num' in el.dataset)) return change({ [k]: el.value.trim() });
+  const v = parseFloat(el.value);
+  if (!Number.isFinite(v) || (el.min !== '' && el.min !== undefined && v < +el.min) || (el.max && v > +el.max)) {
+    $('setupmsg').textContent = `That value has to be between ${el.min} and ${el.max}. Kept ${S[k]}.`;
+    el.value = S[k]; return;
+  }
+  change({ [k]: v, ...(['velocity'].includes(k) || !['weight', 'bc'].includes(k) ? {} : { ammo: 'custom' }) });
+});
+$('model').onclick = (e) => { if (e.target.dataset.m && e.target.dataset.m !== S.model) change({ model: e.target.dataset.m, ammo: 'custom' }); };
+$('ammo').onchange = (e) => {
+  const a = AMMO[e.target.value];
+  $('boxmsg').textContent = '';
+  if (!a) { change({ ammo: 'custom', name: '7mm PRC', box: { zero: 200, speed: [], drop: [] } }); return drawBox(); }
+  const { label, ...load } = a; change({ ammo: e.target.value, ...load }); drawBox();
+};
+$('done').onclick = () => { S.ready = true; draw(); go('shoot'); };
+$('print').onclick = () => print();
+
+compute(); drawBox(); draw(); go('shoot');
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
