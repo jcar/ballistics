@@ -72,6 +72,9 @@ nav button:focus-visible { outline-color:#fff6e2; outline-offset:-5px; }
   .now .seg button { min-height:44px; } .grid { grid-auto-rows:minmax(46px,1fr); gap:6px; } .grid button { font-size:16px; } .grid b { font-size:27px; }
 }
 
+.peek { margin:14px 0 10px; }
+#target { display:block; width:100%; max-width:330px; margin:0 auto 10px; } #target text { font:400 17px/1 var(--poster); letter-spacing:.03em; text-transform:uppercase; fill:var(--accent); paint-order:stroke; stroke:var(--paper); stroke-width:4px; }
+#targetcap { text-align:center; font-size:17px; }
 summary { min-height:44px; padding:10px 0; font-weight:700; }
 .fold { border-bottom:1px solid var(--line); } .fold summary { min-height:56px; padding:15px 0; } .fold .field:last-child { border-bottom:0; }
 .facts { margin:0; } .facts div { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-top:1px solid var(--line); } .facts dd { margin:0; font-weight:700; text-align:right; }
@@ -136,7 +139,10 @@ summary { min-height:44px; padding:10px 0; font-weight:700; }
       <div class="windrow"><span>Wind mph</span><div class="seg" id="mph" role="group" aria-label="Crosswind, miles per hour"></div></div>
       <div class="grid" id="grid" role="group" aria-label="Pick a distance"></div>
     </div>
-    <details><summary>More about this shot</summary><dl class="facts" id="facts"></dl></details>
+    <h2 class="peek">If you don’t dial</h2>
+    <svg id="target" viewBox="0 0 200 200" role="img"></svg>
+    <p class="soft" id="targetcap"></p>
+    <dl class="facts" id="facts"></dl>
   </section>
 
   <section id="zero" hidden>
@@ -271,9 +277,18 @@ function drawShoot() {
     const k = order(y);
     return `<button data-yd="${y}" aria-pressed="${y === yd}"><b>${y}</b>${k === null ? 'dead on' : `<span class="dial">${Math.abs(k)} ${k < 0 ? 'down' : 'up'}</span>`}</button>`;
   }).join('');
+  // Target: where it lands holding dead center with the scope at zero. Zooms to fit.
+  const R = S.zone / 2, k = 88 / Math.max(R * 1.4, Math.abs(r.path) * 1.05, drift * 1.05);
+  const hx = 100 + drift * k, hy = 100 - r.path * k;
+  const lands = Math.abs(r.path) < 0.05 ? 'right on' : `${one(r.path)}″ ${r.path > 0 ? 'high' : 'low'}`;
+  $('target').innerHTML = `<circle cx="100" cy="100" r="${R * k}" fill="var(--fill)" stroke="var(--ink)" stroke-width="2.5"/>
+    <path d="M100 6V194M6 100H194" stroke="var(--ink)" stroke-width="1"/>
+    <circle cx="${hx}" cy="${hy}" r="6.5" fill="var(--accent)" stroke="var(--paper)" stroke-width="2"/>
+    <text x="${hx > 120 ? hx - 12 : hx + 12}" y="${hy + (Math.abs(hy - 100) < 9 ? -8 : 6)}" text-anchor="${hx > 120 ? 'end' : 'start'}">${lands}</text>`;
+  $('targetcap').textContent = `Circle is your ${S.zone}″ kill zone. Red dot is where it lands at ${yd} yards if you aim at the center.${S.mph ? ' Shown with the wind from the left.' : ''}`;
+  $('target').setAttribute('aria-label', `Lands ${lands} at ${yd} yards. ${$('targetcap').textContent}`);
   const w = clicks(drift, yd, c);
   $('facts').innerHTML = [
-    ['If you don’t dial, it hits', Math.abs(r.path) < 0.05 ? 'right on' : `${one(r.path)}″ ${r.path > 0 ? 'high' : 'low'}`],
     ...(S.mph ? [[`${S.mph} mph crosswind pushes it`, `${one(drift)}″ (${plural(w)})`]] : []),
     ['Speed when it hits', `${Math.round(r.speed)} fps`], ['Energy when it hits', `${Math.round(r.energy)} ft-lb`],
   ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
