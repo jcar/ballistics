@@ -3,100 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rifle Dope</title>
+<title>Dead On</title>
+<link rel="preload" href="fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="theme-color" content="#ff7a1a">
+<meta name="theme-color" content="#a3160f">
 <style>
+@font-face { font-family:Rye; src:url(fonts/rye.woff2) format("woff2"); font-display:swap; }
+@font-face { font-family:"League Gothic"; src:url(fonts/league-gothic.woff2) format("woff2"); font-display:swap; }
+@font-face { font-family:"Zilla Slab"; src:url(fonts/zilla-slab-500.woff2) format("woff2"); font-weight:400 500; font-display:swap; }
+@font-face { font-family:"Zilla Slab"; src:url(fonts/zilla-slab-700.woff2) format("woff2"); font-weight:600 800; font-display:swap; }
 :root {
-  --bg:#fff; --ink:#14181a; --soft:#525b5f; --line:#c9cfd1; --fill:#eef1f1;
-  --blaze:#ff7a1a; --on-blaze:#14181a; --hit:#c23b00;
-  color-scheme: light dark;
+  --paper:#ead9b5; --ink:#1b120c; --soft:#5b4632; --line:#b39a6e; --fill:#dcc79c;
+  --red:#a3160f; --on-red:#f8ebcd; --accent:#a3160f;
+  --sky:#b01c12; --sun:#f1dfb6; --mesa:#7d110b; --far:#520b07; --ridge:#160d08;
+  --poster:"League Gothic","Arial Narrow",Impact,sans-serif;
+  color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg:#111516; --ink:#f1f4f3; --soft:#a8b2b4; --line:#3a4447; --fill:#1e2527; --hit:#ff8a3d; }
+  :root { --paper:#160e09; --ink:#ecdcb9; --soft:#b7a27e; --line:#4d3a29; --fill:#281b12; --red:#a81b13; --accent:#ef6a50;
+    --sky:#6d100b; --sun:#d8c496; --mesa:#4b0b07; --far:#300704; --ridge:#0c0704; }
 }
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
-body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  font-variant-numeric:tabular-nums; }
-main { max-width:520px; margin:0 auto; padding:16px 16px calc(92px + env(safe-area-inset-bottom)); }
-h1 { font-size:24px; line-height:1.2; margin:4px 0 12px; }
-h2 { font-size:18px; line-height:1.3; margin:28px 0 8px; }
+body { margin:0; background:var(--paper) url(grain.png); color:var(--ink); font:500 18px/1.4 "Zilla Slab",Rockwell,Georgia,serif;
+  font-variant-numeric:lining-nums tabular-nums; font-variant-ligatures:none; }
+main { max-width:520px; margin:0 auto; padding:0 16px calc(92px + env(safe-area-inset-bottom)); }
+#zero, #card, #setup { padding-top:calc(18px + env(safe-area-inset-top)); }
+h1 { font:400 30px/1.15 Rye,Rockwell,serif; margin:0 0 16px; padding-bottom:10px; border-bottom:6px double var(--ink); text-wrap:balance; }
+h2 { font:400 29px/1.1 var(--poster); text-transform:uppercase; letter-spacing:.03em; color:var(--accent); margin:32px 0 6px; }
 p { margin:0 0 12px; } .soft { color:var(--soft); }
-button, input, select { font:inherit; color:inherit; }
+button, input, select { font:inherit; color:inherit; font-variant-numeric:inherit; }
 button { cursor:pointer; touch-action:manipulation; }
-:focus-visible { outline:3px solid var(--blaze); outline-offset:2px; }
+:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
 
-nav { position:fixed; inset:auto 0 0; display:flex; background:var(--bg); border-top:1px solid var(--line);
-  padding-bottom:env(safe-area-inset-bottom); z-index:2; }
-nav button { flex:1; min-height:60px; border:0; background:none; font-weight:600; color:var(--soft); }
-nav button[aria-current=page] { color:var(--ink); box-shadow:inset 0 5px 0 var(--blaze); }
+nav { position:fixed; inset:auto 0 0; display:flex; justify-content:center; background:#160d08; padding-bottom:env(safe-area-inset-bottom); z-index:2; }
+nav button { flex:1; max-width:130px; min-height:60px; border:0; background:none; color:#d3bf96; font:400 25px/1 var(--poster); text-transform:uppercase; letter-spacing:.05em; }
+nav button[aria-current=page] { background:#a3160f; color:#f8ebcd; }
+nav button:focus-visible { outline-color:#f8ebcd; outline-offset:-5px; }
 
-.notice { display:flex; gap:12px; align-items:center; justify-content:space-between; background:var(--fill);
-  border-radius:10px; padding:10px 12px; margin-bottom:14px; font-size:15px; }
-.btn { min-height:48px; padding:0 18px; border-radius:10px; border:0; background:var(--blaze); color:var(--on-blaze); font-weight:700; white-space:nowrap; }
+.notice { display:flex; gap:12px; align-items:center; justify-content:space-between; padding:0 0 12px; font-size:16px; line-height:1.3; }
+.btn { min-height:50px; padding:2px 20px 0; border:0; background:var(--red); color:var(--on-red); font:400 25px/1 var(--poster); text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
 
-.range { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-.range .step { width:64px; height:64px; flex:none; border-radius:12px; border:1px solid var(--line); background:var(--fill); font-size:20px; font-weight:700; }
-.range label { flex:1; text-align:center; }
-.range input { width:100%; border:0; background:none; text-align:center; font-size:68px; line-height:1; font-weight:750; padding:0; letter-spacing:-.02em; appearance:textfield; -moz-appearance:textfield; }
-.range input::-webkit-inner-spin-button { display:none; -webkit-appearance:none; }
-.range span { display:block; color:var(--soft); font-size:15px; }
-input[type=range] { width:100%; height:44px; accent-color:var(--blaze); margin:4px 0; }
+/* The scene: range sits in the sun, the buck stands at that range */
+.scene { position:relative; height:calc(262px + env(safe-area-inset-top)); margin:0 -16px; background:var(--sky); overflow:hidden; }
+.scene > svg { position:absolute; left:0; bottom:0; width:100%; max-width:none; height:262px; }
+.scene #buck { transform-origin:300px 220px; transition:transform .25s ease-out; }
+.brand { position:absolute; left:0; right:0; top:calc(7px + env(safe-area-inset-top)); text-align:center; font:400 25px/1 Rye,Rockwell,serif; color:var(--on-red); margin:0; }
+.scene .step { position:absolute; bottom:150px; width:64px; height:56px; border:2px solid var(--on-red); background:none; color:var(--on-red); font:400 30px/1 var(--poster); padding:2px 0 0; }
+.scene .step:first-of-type { left:16px; } .scene .step:last-of-type { right:16px; }
+.scene .step:active { background:var(--on-red); color:#a3160f; } .scene .step:focus-visible { outline-color:var(--on-red); }
+.scene label { position:absolute; left:50%; bottom:66px; width:140px; margin-left:-70px; text-align:center; color:#1b120c; }
+.scene input { width:100%; height:86px; border:0; background:none; text-align:center; font:400 100px/86px var(--poster); padding:0; appearance:textfield; -moz-appearance:textfield; }
+.scene input:focus-visible { outline-color:#1b120c; outline-offset:-2px; }
+.scene input::-webkit-inner-spin-button { display:none; -webkit-appearance:none; }
+.scene label span { display:block; font:400 23px/1 var(--poster); text-transform:uppercase; letter-spacing:.08em; }
+.ground { background:var(--ridge); margin:0 -16px 16px; padding:0 16px 8px; }
+input[type=range] { -webkit-appearance:none; appearance:none; display:block; width:100%; height:44px; margin:0; background:none; }
+input[type=range]::-webkit-slider-runnable-track { height:4px; background:#8d7750; }
+input[type=range]::-moz-range-track { height:4px; background:#8d7750; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:36px; margin-top:-16px; background:#f1dfb6; border:0; border-radius:2px; }
+input[type=range]::-moz-range-thumb { width:22px; height:36px; background:#f1dfb6; border:0; border-radius:2px; }
+input[type=range]:focus-visible { outline-color:#f1dfb6; outline-offset:-2px; }
 
-.answer { background:var(--blaze); color:var(--on-blaze); border-radius:14px; padding:16px 18px; margin:6px 0 14px; }
-.answer.quiet { background:var(--ink); color:var(--bg); }
-.answer strong { display:block; font-size:38px; line-height:1.1; font-weight:800; letter-spacing:-.01em; }
-.answer div { margin-top:6px; font-size:17px; }
+/* Rough-cut poster block */
+.answer { background:var(--red); color:var(--on-red); padding:20px 20px 19px; margin:0 -5px 18px;
+  clip-path:polygon(0 5px,7% 2px,15% 5px,27% 1px,39% 4px,52% 0,63% 4px,76% 1px,88% 5px,95% 2px,100% 6px,calc(100% - 3px) 28%,100% 47%,calc(100% - 4px) 71%,calc(100% - 1px) calc(100% - 5px),91% calc(100% - 1px),79% calc(100% - 5px),66% 100%,54% calc(100% - 4px),41% calc(100% - 1px),29% calc(100% - 5px),17% calc(100% - 1px),6% calc(100% - 4px),2px 100%,4px 74%,0 52%,3px 27%); }
+.answer.quiet { background:var(--ink); color:var(--paper); }
+.answer strong { display:block; font:400 62px/.95 var(--poster); text-transform:uppercase; letter-spacing:.01em; }
+.answer div { margin-top:7px; line-height:1.35; }
+.answer.stamp { animation:stamp .22s ease-out; }
+@keyframes stamp { from { transform:scale(1.07) rotate(-1deg); opacity:.4; } }
+@media (prefers-reduced-motion: reduce) { .answer.stamp { animation:none; } .scene #buck { transition:none; } }
 
-.seg { display:flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
-.seg button { flex:1; min-height:48px; border:0; border-left:1px solid var(--line); background:none; font-weight:600; padding:0 4px; }
+.seg { display:flex; border:2px solid var(--ink); }
+.seg button { flex:1; min-height:48px; border:0; border-left:1px solid var(--line); background:none; font-weight:700; padding:0 4px; }
 .seg button:first-child { border-left:0; }
-.seg button[aria-pressed=true] { background:var(--ink); color:var(--bg); }
-.seg button:focus-visible { outline-offset:-3px; }
-.wind { display:grid; grid-template-columns:1fr; gap:8px; }
-figure { margin:18px 0 0; } figcaption { font-size:15px; color:var(--soft); margin-top:6px; text-align:center; }
-svg { display:block; width:100%; max-width:290px; margin:0 auto; }
-.facts { display:flex; margin:18px 0 0; border-top:1px solid var(--line); }
-.facts div { flex:1; padding:10px 0; } .facts dt { font-size:14px; color:var(--soft); } .facts dd { margin:0; font-weight:700; }
+.seg button[aria-pressed=true] { background:var(--ink); color:var(--paper); }
+.seg button:focus-visible { outline-color:var(--accent); outline-offset:-4px; }
+.wind { display:grid; gap:8px; } .wind > span { font:400 25px/1 var(--poster); text-transform:uppercase; letter-spacing:.04em; }
+figure { margin:18px 0 0; } figcaption { font-size:16px; line-height:1.35; color:var(--soft); margin-top:8px; text-align:center; }
+#target { display:block; width:100%; max-width:290px; margin:0 auto; }
+.facts { display:flex; margin:18px 0 0; border-top:6px double var(--ink); }
+.facts div { flex:1; padding:10px 0; } .facts dt { font-size:15px; color:var(--soft); } .facts dd { margin:0; font:400 28px/1.1 var(--poster); letter-spacing:.02em; }
 
 .field { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:9px 0; border-bottom:1px solid var(--line); }
-.field > label, .field > span { flex:1; } .field small { display:block; color:var(--soft); font-size:14px; line-height:1.35; }
-.field input[type=number], .field input[type=text], .field select { min-height:48px; border:1px solid var(--line); border-radius:8px; background:var(--bg); padding:0 10px; width:112px; text-align:right; font-weight:600; }
+.field > label, .field > span { flex:1; } .field small { display:block; color:var(--soft); font-size:15px; line-height:1.3; }
+.field input[type=number], .field input[type=text], .field select, .box input { min-height:48px; border:1px solid var(--soft); border-radius:0; background:var(--fill); padding:0 10px; font-weight:700; }
+.field input[type=number], .field input[type=text], .field select { width:112px; text-align:right; }
 .field select, .field input[type=text] { width:212px; text-align:left; }
 .field .seg { width:136px; }
-.field input[type=checkbox] { width:28px; height:28px; accent-color:var(--blaze); }
-.pair { display:flex; gap:8px; }
+.field input[type=checkbox] { width:28px; height:28px; accent-color:var(--red); }
 
-table.box { width:100%; border-collapse:collapse; margin:10px 0 12px; }
-.box th { font-size:14px; font-weight:400; color:var(--soft); text-align:left; padding:4px 6px 4px 0; }
+.box { width:100%; border-collapse:collapse; margin:10px 0 12px; }
+.box th { font-size:15px; font-weight:500; color:var(--soft); text-align:left; padding:4px 6px 4px 0; }
 .box td { padding:4px 6px 4px 0; white-space:nowrap; } .box td:first-child { font-weight:700; }
-.box input { width:78px; min-height:48px; border:1px solid var(--line); border-radius:8px; background:var(--bg); padding:0 8px; text-align:right; font-weight:600; appearance:textfield; -moz-appearance:textfield; }
+.box input { width:76px; padding:0 8px; text-align:right; appearance:textfield; -moz-appearance:textfield; }
 .box input::-webkit-inner-spin-button { display:none; -webkit-appearance:none; }
-.box small { color:var(--soft); font-size:14px; }
+.box small { color:var(--soft); font-size:15px; }
 
-ol.steps { padding-left:22px; margin:0 0 8px; } ol.steps li { margin-bottom:8px; }
+@media (max-width:350px) { .box input { width:66px; } .box td, .box th { padding-right:4px; font-size:16px; } .field { gap:8px; } }
+
+ol.steps { list-style:none; counter-reset:s; padding:0; margin:0 0 8px; }
+ol.steps li { counter-increment:s; position:relative; padding:2px 0 0 40px; margin-bottom:14px; }
+ol.steps li::before { content:counter(s); position:absolute; left:0; top:0; font:400 42px/.85 var(--poster); color:var(--accent); }
 
 /* Printable cards: real inches on screen and on paper */
-#sheet { display:flex; flex-wrap:wrap; gap:.25in; justify-content:center; margin:18px 0; }
-.card { background:#fff; color:#000; border:1px dashed #777; padding:.1in; font:9pt/1.2 Arial,Helvetica,sans-serif; font-variant-numeric:tabular-nums; }
-.card.pocket { width:3in; height:5in; font-size:11pt; } .card.stock { width:2.25in; height:3.5in; padding:.08in; font-size:9.5pt; }
-.card header { display:flex; justify-content:space-between; font-weight:700; font-size:1.15em; border-bottom:2px solid #000; padding-bottom:2px; margin-bottom:2px; gap:6px; }
+#sheet { display:flex; flex-wrap:wrap; gap:.25in; justify-content:center; margin:20px 0; }
+.card { position:relative; background:#fff; color:#000; border:1px dashed #777; padding:.13in .14in; line-height:1.2; }
+.card::before { content:""; position:absolute; inset:.05in; border:3px double #000; pointer-events:none; }
+.card.pocket { width:3in; height:5in; font-size:11.5pt; } .card.stock { width:2.25in; height:3.5in; padding:.11in .12in; font-size:10pt; }
+.card header { display:flex; justify-content:space-between; align-items:baseline; font:400 1.5em/1.05 var(--poster); letter-spacing:.03em; border-bottom:2px solid #000; padding-bottom:2px; margin-bottom:2px; gap:6px; }
+.card header span:last-child { text-transform:uppercase; white-space:nowrap; }
 .card p { margin:0 0 2px; font-size:7.5pt; line-height:1.25; }
-.card .rule { font-weight:700; font-size:8.5pt; } .card.stock .rule { font-size:7.5pt; }
+.card .rule { font-weight:700; font-size:9pt; } .card.stock .rule { font-size:7.8pt; }
 .card table { width:100%; border-collapse:collapse; }
-.card th { font-size:7pt; line-height:1.1; text-align:right; border-bottom:1px solid #000; padding:1px 2px; vertical-align:bottom; }
-.card td { text-align:right; padding:0 2px; border-bottom:1px solid #bbb; height:var(--row); line-height:1; }
+.card th { font-size:7.2pt; line-height:1.1; font-weight:700; text-align:right; border-bottom:1px solid #000; padding:1px 2px; vertical-align:bottom; }
+.card td { text-align:right; padding:0 2px; border-bottom:1px solid #aaa; height:var(--row); line-height:1; font-weight:500; }
 .card td:first-child, .card th:first-child { text-align:left; font-weight:700; }
+.card td i { display:inline-block; font-style:normal; } /* own box: Zilla Slab swaps digit style after a minus */
 .card td.c { font-weight:700; font-size:1.15em; }
 .card tr.near td { background:#e4e4e4; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 @page { margin:.5in; }
 @media print {
   body { background:#fff; }
   body > :not(main), main > :not(#card), #card > :not(#sheet) { display:none !important; }
-  main { max-width:none; padding:0; } #sheet { justify-content:flex-start; margin:0; }
+  main { max-width:none; padding:0; } #card { padding:0; } #sheet { justify-content:flex-start; margin:0; }
   .card { break-inside:avoid; }
 }
 </style>
@@ -104,19 +137,38 @@ ol.steps { padding-left:22px; margin:0 0 8px; } ol.steps li { margin-bottom:8px;
 <body>
 <main>
   <section id="shoot">
-    <div class="notice" id="unchecked" hidden>
-      <span>These numbers use sample ammo and scope settings, not yours yet.</span>
-      <button class="btn" data-go="setup">Set up</button>
-    </div>
-    <div class="range">
+    <div class="scene">
+      <svg viewBox="0 0 390 262" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="195" cy="136" r="98" fill="var(--sun)"/>
+        <path fill="var(--mesa)" d="M-400 262V190L-60 186L-46 150L-12 147L4 152L22 150L32 180L52 186L62 199H300L310 160L322 156L338 158L358 154L372 188L420 184L800 192V262Z"/>
+        <path fill="var(--far)" d="M-400 262V214C-200 204 -40 200 30 206C90 212 130 220 190 214C250 208 330 204 400 206C520 208 700 212 800 210V262Z"/>
+        <path fill="var(--ridge)" d="M-400 262V232L-20 226C30 222 70 232 120 232C180 232 220 222 270 220H345C380 222 420 228 800 232V262Z"/>
+        <path fill="var(--ridge)" d="M44 236V166L34 188H39L28 206H35L20 228H68L53 206H60L49 188H54L44 164ZM82 238V192L75 206H79L71 219H76L66 234H98L88 219H93L85 206H89L82 190ZM12 236V188L5 203H9L1 217H6L-5 234H29L18 217H23L15 203H19L12 186Z"/>
+        <g id="buck" color="var(--ridge)"><g transform="translate(252 121)"><g fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="none" d="M35 49C42 45 50 47 58 47C66 47 72 43 79 45C85 47 87 53 86 59C85 64 82 67 78 68C70 65 58 66 48 69C39 71 33 60 35 49Z"/>
+<path stroke="none" d="M35 64C31 54 29 42 25 34L34 26C37 35 43 43 53 47Z"/>
+<path stroke="none" d="M34 25C31 21 27 22 23 26C19 30 13 33 11 36C10 39 13 41 17 40C22 39 28 38 32 35Z"/>
+<path stroke="none" d="M32 27C35 22 40 19 45 19C44 24 39 29 34 30Z"/>
+<path stroke="none" d="M83 46C89 47 92 53 90 60C88 59 85 57 83 54Z"/>
+<path stroke="none" d="M35 60L38 78L36 97L35 100H40L41 97L43 79L47 64Z"/><path stroke="none" d="M43 64L48 80L48 97L47 100H52L52 97L53 80L53 62Z"/>
+<path stroke="none" d="M66 60L68 74L66 82L66 97L65 100H70L71 83L75 75L78 62Z"/><path stroke="none" d="M72 60L76 74L81 82L78 97L77 100H82L83 97L86 81L83 72L87 57Z"/>
+<g fill="none" stroke-width="2"><path d="M31 24C37 20 41 12 34 6C31 3 26 2 21 3"/><path d="M38 14L43 3M34 6L36 -4M27 2.500L27 -5M33 22L27 14"/></g>
+<g fill="none" stroke-width="1.500"><path d="M29 24C31 17 28 10 20 8C17 7 14 8 11 9"/><path d="M27 12L25 3M19 8L17 1"/></g>
+</g></g></g>
+      </svg>
+      <p class="brand">Dead On</p>
       <button class="step" data-step="-10" aria-label="10 yards closer">−10</button>
-      <label><input id="yards" type="number" inputmode="numeric" min="25" max="1000" aria-label="Distance in yards"><span>yards to target</span></label>
+      <label><input id="yards" type="number" inputmode="numeric" min="25" max="1000" aria-label="Distance in yards"><span>yards</span></label>
       <button class="step" data-step="10" aria-label="10 yards farther">+10</button>
     </div>
-    <input id="slide" type="range" min="25" max="600" step="5" aria-label="Distance slider">
+    <div class="ground"><input id="slide" type="range" min="25" max="600" step="5" aria-label="Distance slider"></div>
+    <div class="notice" id="unchecked" hidden>
+      <span>Check your ammo and scope in Setup before you trust these numbers.</span>
+      <button class="btn" data-go="setup">Set up</button>
+    </div>
     <div class="answer" id="answer" aria-live="polite"></div>
     <div class="wind">
-      <span style="font-weight:600">Crosswind, mph</span>
+      <span>Crosswind, mph</span>
       <div class="seg" id="mph" role="group" aria-label="Crosswind speed"></div>
       <div class="seg" id="from" role="group" aria-label="Wind direction">
         <button data-from="L">Wind from left</button><button data-from="R">Wind from right</button>
@@ -131,7 +183,7 @@ ol.steps { padding-left:22px; margin:0 0 8px; } ol.steps li { margin-bottom:8px;
   </section>
 
   <section id="zero" hidden>
-    <h1>Zero the rifle</h1>
+    <h1>Sight in the rifle</h1>
     <ol class="steps" id="plan"></ol>
     <h2>Fix my group</h2>
     <p class="soft">Shoot three, find the middle of the group, and measure from where you aimed.</p>
@@ -146,7 +198,7 @@ ol.steps { padding-left:22px; margin:0 0 8px; } ol.steps li { margin-bottom:8px;
   </section>
 
   <section id="card" hidden>
-    <h1>Reference card</h1>
+    <h1>Card for your pocket</h1>
     <p>Prints a 3×5 pocket card and a small one to tape on the stock. Print at 100% scale, cut on the dashes, and cover with clear packing tape.</p>
     <div class="field"><label for="cardMax">Farthest distance</label>
       <select id="cardMax" data-k="cardMax" data-num><option value="400">400 yards</option><option value="500">500 yards</option><option value="600">600 yards</option><option value="800">800 yards</option></select></div>
@@ -156,7 +208,7 @@ ol.steps { padding-left:22px; margin:0 0 8px; } ol.steps li { margin-bottom:8px;
   </section>
 
   <section id="setup" hidden>
-    <h1>Setup</h1>
+    <h1>Your rifle and load</h1>
     <h2>Ammo</h2>
     <div class="field"><label for="ammo">Load</label><select id="ammo"></select></div>
     <div class="field"><label for="name">Name on card</label><input id="name" data-k="name" type="text" maxlength="26"></div>
@@ -237,6 +289,9 @@ function drawShoot() {
   const yd = S.yards, r = T.at(yd), n = clicks(-r.path, yd, CLICKS[S.click]);
   if (document.activeElement !== $('yards')) $('yards').value = S.yards;
   $('slide').value = S.yards;
+  // True perspective: twice as far looks half as tall. Floor keeps it visible.
+  $('buck').style.transform = `scale(${Math.max(0.13, Math.min(0.92, 95 / yd)).toFixed(3)})`;
+  const was = $('answer').querySelector('strong')?.textContent;
   const where = Math.abs(r.path) < 0.05 ? 'Right on at this distance.' : `Hits ${one(r.path)}″ ${r.path > 0 ? 'high' : 'low'}.`;
   const dir = n > 0 ? 'up' : 'down';
   if (isDead(yd)) {
@@ -245,6 +300,9 @@ function drawShoot() {
   } else {
     $('answer').className = 'answer';
     $('answer').innerHTML = `<strong>${plural(Math.abs(n))} ${dir}</strong><div>${dialText(n)} ${dir} from your ${S.zero}-yard zero. Without dialing it hits ${one(r.path)}″ ${r.path > 0 ? 'high' : 'low'}. Dial back to zero after the shot.</div>`;
+  }
+  if (was && was !== $('answer').querySelector('strong').textContent) {
+    $('answer').classList.remove('stamp'); void $('answer').offsetWidth; $('answer').classList.add('stamp');
   }
   const drift = r.drift * S.mph, w = clicks(drift, yd, CLICKS[S.click]), into = S.from === 'L' ? 'left' : 'right';
   document.querySelectorAll('#mph button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.mph === S.mph));
@@ -257,11 +315,13 @@ function drawShoot() {
   // Target picture: where the bullet lands if you hold center and touch nothing.
   const x = S.from === 'L' ? drift : -drift, R = S.zone / 2;
   const span = Math.max(R * 1.5, Math.abs(r.path) * 1.15, drift * 1.15), k = 94 / span;
+  const hx = (100 + x * k).toFixed(1), hy = (100 - r.path * k).toFixed(1);
   $('target').innerHTML = `
-    <circle cx="100" cy="100" r="${R * k}" fill="var(--fill)" stroke="var(--soft)" stroke-width="1.5"/>
-    <path d="M100 4V196M4 100H196" stroke="var(--line)" stroke-width="1"/>
-    <circle cx="${100 + x * k}" cy="${100 - r.path * k}" r="6" fill="var(--hit)" stroke="var(--bg)" stroke-width="2"/>`;
-  const cap = `Orange dot: where it lands at ${yd} yards if you aim at the center and touch nothing. Circle: ${S.zone}″ kill zone.`;
+    <circle cx="100" cy="100" r="${R * k}" fill="var(--fill)" stroke="var(--ink)" stroke-width="2"/>
+    <circle cx="100" cy="100" r="${R * k * .5}" fill="none" stroke="var(--line)" stroke-width="1"/>
+    <path d="M100 4V196M4 100H196" stroke="var(--soft)" stroke-width="1"/>
+    <g transform="translate(${hx} ${hy})"><path d="M0-11L3-7L8-8L7-3L11 0L7 4L8 8L3 7L-1 11L-4 7L-8 7L-7 3L-11-1L-7-4L-8-8L-3-7Z" fill="var(--accent)"/><circle r="5" fill="#160d08"/></g>`;
+  const cap = `Bullet hole: where it lands at ${yd} yards if you aim at the center and touch nothing. Circle: ${S.zone}″ kill zone.`;
   $('target').setAttribute('aria-label', cap); $('targetcap').textContent = cap;
   const d = deadOn();
   $('facts').innerHTML = [['Dead on out to', d.high ? `${d.far} yd*` : `${d.far} yd`], ['Speed', `${Math.round(r.speed)} fps`], ['Energy', `${Math.round(r.energy)} ft-lb`]]
@@ -299,12 +359,12 @@ function cardHTML(kind) {
     const r = T.at(y), n = clicks(-r.path, y, c), w = r.drift * 10;
     const cl = y === S.zero ? 'ZERO' : isDead(y) && y < S.zero ? 'hold' : `${n < 0 ? '↓' : ''}${Math.abs(n)}`;
     const dial = /\d/.test(cl) ? +(Math.abs(n) * c.step).toFixed(3) : '';
-    const p = Math.abs(r.path) < 0.05 ? '0' : (r.path > 0 ? '+' : '−') + one(r.path);
+    const p = Math.abs(r.path) < 0.05 ? '0' : `<i>${r.path > 0 ? '+' : '−'}</i>${one(r.path)}`;
     return `<tr class="${isDead(y) ? 'near' : ''}"><td>${y}</td><td class="c">${cl}</td>${pocket ? `<td>${dial}</td>` : ''}<td>${p}</td><td>${one(w)}</td></tr>`;
   }).join('');
   const d = deadOn();
   const rule = d.high ? 'Shaded rows: aim dead on' : `Aim dead on to ${d.far} yd (shaded)`;
-  const row = ((pocket ? 3.72 : 2.32) / rows.length).toFixed(3); // fill the card, however many rows
+  const row = ((pocket ? 3.6 : 2.2) / rows.length).toFixed(3); // fill the card, however many rows
   return `<div class="card ${kind}" style="--row:${row}in">
     <header><span>${esc(S.name)}</span><span>${S.zero} zero</span></header>
     <p class="rule">${rule}</p>

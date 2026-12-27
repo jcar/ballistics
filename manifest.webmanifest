@@ -1,3 +1,3 @@
-{ "name": "Rifle Dope", "short_name": "Dope", "start_url": "./", "display": "standalone",
-  "background_color": "#ffffff", "theme_color": "#ff7a1a",
+{ "name": "Dead On", "short_name": "Dead On", "start_url": "./", "display": "standalone",
+  "background_color": "#ead9b5", "theme_color": "#a3160f",
   "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }] }

@@ -1,4 +1,4 @@
-# Rifle Dope
+# Dead On
 
 Phone-friendly ballistics helper: range in, clicks out, plus a printable card. No build step, accounts or network calls.
 
@@ -9,3 +9,5 @@ Phone-friendly ballistics helper: range in, clicks out, plus a printable card. N
 Not modeled: uphill/downhill angle (use your rangefinder's angle-compensated distance), spin drift, humidity.
 Setup can also take the speed and drop table off an ammo box; `fitBox` works out the ballistic coefficient from it.
 Ammo presets use box velocity from a 24" barrel. Confirm drops at the range before hunting with them.
+
+Fonts in `fonts/` are under the SIL Open Font License (see `fonts/LICENSES.txt`). Artwork is original.
