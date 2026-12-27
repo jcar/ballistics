@@ -287,7 +287,7 @@ function drawZero() {
   const spot = (p) => Math.abs(p) < 0.05 ? 'right where you aim' : `${one(p)}″ ${p > 0 ? 'high' : 'low'}`;
   $('plan').textContent = S.zero > 100 ? `Start at 25 yards, move to 100, finish at ${S.zero}.` : S.zero > 25 ? `Start at 25 yards, finish at ${S.zero}.` : 'Shoot at 25 yards.';
   $('zds').innerHTML = stops.map((y) => `<button data-d="${y}" aria-pressed="${y === Z.d}">${y}</button>`).join('');
-  $('goal').innerHTML = `At ${Z.d} yards you want to hit <b>${spot(want)}</b>.`;
+  $('goal').innerHTML = `At ${Z.d} yards you want to hit <b>${spot(want)}</b>.${want < -0.05 ? ' <span class="soft">Low is normal this close: the scope sits above the barrel, and the bullet is still climbing to meet it.</span>' : ''}`;
   document.querySelectorAll('#zvs button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === Z.vs));
   document.querySelectorAll('#zhs button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === Z.hs));
   $('after').innerHTML = Z.d === S.zero ? `When you’re on, set the turret to 0. Then shoot ${S.zero + 100} yards without dialing. It should hit <b>${spot(T.at(S.zero + 100).path)}</b>.` : '';
