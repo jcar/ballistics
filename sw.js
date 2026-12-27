@@ -1,5 +1,5 @@
 // Serve from cache first so the app opens with no signal; refresh the copy when online.
-const CACHE = 'dope-v6';
+const CACHE = 'dope-v7';
 const FILES = ['./', 'index.html', 'ballistics.js', 'manifest.webmanifest', 'icon.png',
   'fonts/league-gothic.woff2', 'fonts/zilla-slab-500.woff2', 'fonts/zilla-slab-700.woff2'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
